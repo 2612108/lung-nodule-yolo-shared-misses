@@ -1,0 +1,20 @@
+"""Bài 13 detector training (protocol v1 section 3): one ultralytics YOLO version x seed, fixed recipe, no per-version tuning.
+usage: venv/bin/python src/train_yolo.py <version> <seed>    (version in VERS); output runs/<version>_s<seed>/ (git-ignored)"""
+import os, sys, json, time
+from ultralytics import YOLO
+H = os.path.expanduser("~/paper13")
+# COCO-pretrained weights where ultralytics provides them; YOLOv6n has only a config -> trained from scratch (stated in the paper)
+VERS = {"v5n": "yolov5nu.pt", "v6n": "yolov6n.yaml", "v8n": "yolov8n.pt", "v9t": "yolov9t.pt", "v10n": "yolov10n.pt",
+        "11n": "yolo11n.pt", "12n": "yolo12n.pt", "26n": "yolo26n.pt"}
+def main(ver, seed):
+    os.makedirs(f"{H}/weights", exist_ok=True); os.chdir(f"{H}/weights")  # pretrained weights download here
+    data = f"{H}/data/yolo/dataset.yaml"
+    if not os.path.exists(data):
+        open(data, "w").write(f"path: {H}/data/yolo\ntrain: images/train\nval: images/val\nnames:\n  0: nodule\n")
+    m = YOLO(VERS[ver]); t0 = time.time()
+    m.train(data=data, epochs=100, imgsz=512, batch=32, seed=seed, deterministic=True, patience=30, workers=8,
+            project=f"{H}/runs", name=f"{ver}_s{seed}", exist_ok=True, plots=False, verbose=False)
+    json.dump(dict(version=ver, seed=seed, weights=VERS[ver], train_s=round(time.time() - t0)),
+              open(f"{H}/runs/{ver}_s{seed}/run_info.json", "w"), indent=1)
+if __name__ == "__main__":
+    main(sys.argv[1], int(sys.argv[2]))
