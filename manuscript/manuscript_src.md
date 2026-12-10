@@ -100,7 +100,7 @@ CPM ranged from {{cpm_min_te}} to {{cpm_max_te}} on LIDC-IDRI. The Spearman corr
 
 End to end, the best version missed {{e2e_miss_best}} of cancers at the operating point and the ensemble {{e2e_miss_ens}}. On detected lesions, the classifier AUC was {{e2e_auc_a}} at annotated centres and {{e2e_auc_b}} at detector centres (ΔAUC {{e2e_d}}; 95% CI {{e2e_dci}}).
 
-The offset analysis used {{off_n}} LUNA25 nodule annotations ({{off_mal}} malignant). Averaged over directions, the AUC changed by {{off_d2}}, {{off_d4}}, {{off_d6}} and {{off_d8}} at 2, 4, 6 and 8 mm (Fig. 6). At 8 mm, the worst direction gave an AUC of {{off_w8}}. The AUC of the score averaged over directions changed by {{off_dm8}} at 8 mm (95% CI {{off_dmci8}}). In subsolid nodules ({{off_n_sub}}, {{off_mal_sub}} malignant), the mean change at 8 mm was {{off_sub_d8}}, versus {{off_sol_d8}} in solid nodules.
+The offset analysis used {{off_n}} LUNA25 nodule annotations ({{off_mal}} malignant). Averaged over directions, the AUC changed by {{off_d2}}, {{off_d4}}, {{off_d6}} and {{off_d8}} at 2, 4, 6 and 8 mm (Fig. 6); the 95% CI at 8 mm was {{off_dci8}}. At 8 mm, the worst direction gave an AUC of {{off_w8}}. In subsolid nodules ({{off_n_sub}}, {{off_mal_sub}} malignant), the mean change at 8 mm was {{off_sub_d8}}, versus {{off_sol_d8}} in solid nodules.
 
 In the seed sensitivity analysis, {{seed_nver}} versions had three seeds. Seed-merged candidates gave an adjusted OR of {{seed_or_te}} on LIDC-IDRI.
 

@@ -96,11 +96,11 @@ The mean pairwise Jaccard index of miss sets was [[pj_mean_te]] (range [[pj_min_
 
 At the operating point, sensitivity ranged from [[sens_min_te]] to [[sens_max_te]] on LIDC-IDRI with [[fp_min_te]]–[[fp_max_te]] false positives per scan (Table 2; Fig. 3). On NLST it ranged from [[sens_min_nl]] to [[sens_max_nl]]. The subsolid-minus-solid difference had a Holm-adjusted P below 0.05 in [[n_sig_te]] of eight versions on LIDC-IDRI and [[n_sig_nl]] on NLST (Table 3). Within the 6–<10 mm bin, mean sensitivity over versions was [[szb_sub_te]] for subsolid and [[szb_sol_te]] for solid nodules (Fig. 5).
 
-CPM ranged from [[cpm_min_te]] to [[cpm_max_te]] on LIDC-IDRI. The Spearman correlation of per-nodule scores between versions ranged from [[sp_min_te]] to [[sp_max_te]]. The ensemble CPM was [[ens_cpm_te]], a difference of [[ens_d_te]] (95% CI [[ens_dci_te]]) from the best version, [[best_ver]]. Models had [[par_min]]–[[par_max]] million parameters and [[gf_min]]–[[gf_max]] GFLOPs, and inference took [[time_min]]–[[time_max]] s per scan.
+CPM ranged from [[cpm_min_te]] to [[cpm_max_te]] on LIDC-IDRI. The Spearman correlation of per-nodule scores between versions ranged from [[sp_min_te]] to [[sp_max_te]]. The ensemble CPM was [[ens_cpm_te]], a difference of [[ens_d_te]] (95% CI [[ens_dci_te]]) from the best version, [[best_ver]]. Models had 2.0–4.2 million parameters and 3.7–7.5 GFLOPs, and inference took [[time_min]]–[[time_max]] s per scan.
 
 End to end, the best version missed [[e2e_miss_best]] of cancers at the operating point and the ensemble [[e2e_miss_ens]]. On detected lesions, the classifier AUC was [[e2e_auc_a]] at annotated centres and [[e2e_auc_b]] at detector centres (ΔAUC [[e2e_d]]; 95% CI [[e2e_dci]]).
 
-The offset analysis used 6,163 LUNA25 nodule annotations (555 malignant). Averaged over directions, the AUC changed by 0.000, −0.003, −0.007 and −0.021 at 2, 4, 6 and 8 mm (Fig. 6). At 8 mm, the worst direction gave an AUC of 0.84. The AUC of the score averaged over directions changed by −0.005 at 8 mm (95% CI −0.009 to −0.001). In subsolid nodules (741, 69 malignant), the mean change at 8 mm was −0.019, versus −0.018 in solid nodules.
+The offset analysis used 6,163 LUNA25 nodule annotations (555 malignant). Averaged over directions, the AUC changed by 0.000, −0.003, −0.007 and −0.021 at 2, 4, 6 and 8 mm (Fig. 6); the 95% CI at 8 mm was [[off_dci8]]. At 8 mm, the worst direction gave an AUC of 0.84. In subsolid nodules (741, 69 malignant), the mean change at 8 mm was −0.019, versus −0.018 in solid nodules.
 
 In the seed sensitivity analysis, [[seed_nver]] versions had three seeds. Seed-merged candidates gave an adjusted OR of [[seed_or_te]] on LIDC-IDRI.
 
@@ -154,14 +154,14 @@ Reference nodule: ≥3 of 4 readers (LIDC-IDRI) or ≥2 readers (NLST-501), diam
 
 | Version | Init | Params (M) | CPM LIDC (95% CI) | Sens LIDC | FP/scan LIDC | CPM NLST | Sens NLST |
 |---|---|---|---|---|---|---|---|
-| YOLOv5n | COCO | [[v5_par]] | [[v5_cpm_te]] ([[v5_cpmci_te]]) | [[v5_sens_te]] | [[v5_fp_te]] | [[v5_cpm_nl]] | [[v5_sens_nl]] |
-| YOLOv6n | Scratch | [[v6_par]] | [[v6_cpm_te]] ([[v6_cpmci_te]]) | [[v6_sens_te]] | [[v6_fp_te]] | [[v6_cpm_nl]] | [[v6_sens_nl]] |
-| YOLOv8n | COCO | [[v8_par]] | 0.773 ([[v8_cpmci_te]]) | 0.84 | 1.06 | 0.484 | 0.47 |
-| YOLOv9t | COCO | [[v9_par]] | [[v9_cpm_te]] ([[v9_cpmci_te]]) | [[v9_sens_te]] | [[v9_fp_te]] | [[v9_cpm_nl]] | [[v9_sens_nl]] |
-| YOLOv10n | COCO | [[v10_par]] | [[v10_cpm_te]] ([[v10_cpmci_te]]) | [[v10_sens_te]] | [[v10_fp_te]] | [[v10_cpm_nl]] | [[v10_sens_nl]] |
-| YOLO11n | COCO | [[v11_par]] | 0.773 ([[v11_cpmci_te]]) | 0.84 | 1.11 | 0.475 | 0.48 |
-| YOLO12n | COCO | [[v12_par]] | [[v12_cpm_te]] ([[v12_cpmci_te]]) | [[v12_sens_te]] | [[v12_fp_te]] | [[v12_cpm_nl]] | [[v12_sens_nl]] |
-| YOLO26n | COCO | [[v26_par]] | 0.766 ([[v26_cpmci_te]]) | 0.80 | 1.02 | 0.461 | 0.43 |
+| YOLOv5n | COCO | 2.5 | [[v5_cpm_te]] ([[v5_cpmci_te]]) | [[v5_sens_te]] | [[v5_fp_te]] | [[v5_cpm_nl]] | [[v5_sens_nl]] |
+| YOLOv6n | Scratch | 4.2 | [[v6_cpm_te]] ([[v6_cpmci_te]]) | [[v6_sens_te]] | [[v6_fp_te]] | [[v6_cpm_nl]] | [[v6_sens_nl]] |
+| YOLOv8n | COCO | 3.0 | 0.773 ([[v8_cpmci_te]]) | 0.84 | 1.06 | 0.484 | 0.47 |
+| YOLOv9t | COCO | 2.0 | [[v9_cpm_te]] ([[v9_cpmci_te]]) | [[v9_sens_te]] | [[v9_fp_te]] | [[v9_cpm_nl]] | [[v9_sens_nl]] |
+| YOLOv10n | COCO | 2.7 | [[v10_cpm_te]] ([[v10_cpmci_te]]) | [[v10_sens_te]] | [[v10_fp_te]] | [[v10_cpm_nl]] | [[v10_sens_nl]] |
+| YOLO11n | COCO | 2.6 | 0.773 ([[v11_cpmci_te]]) | 0.84 | 1.11 | 0.475 | 0.48 |
+| YOLO12n | COCO | 2.6 | [[v12_cpm_te]] ([[v12_cpmci_te]]) | [[v12_sens_te]] | [[v12_fp_te]] | [[v12_cpm_nl]] | [[v12_sens_nl]] |
+| YOLO26n | COCO | 2.5 | 0.766 ([[v26_cpmci_te]]) | 0.80 | 1.02 | 0.461 | 0.43 |
 
 CPM, competition performance metric (mean sensitivity at 1/8–8 false positives per scan); Sens, sensitivity at the operating point
 

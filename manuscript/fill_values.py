@@ -96,7 +96,8 @@ V.update(ens_cpm_te=f3(en["cpm"]) if en else None, ens_d_te=s3(en["diff_vs_best"
          best_ver=NAME[en["best"]] if en else None)
 V.update(par_min=f"{min(DS[v]['params'] for v in VERS) / 1e6:.1f}" if DS else None, par_max=f"{max(DS[v]['params'] for v in VERS) / 1e6:.1f}" if DS else None,
          gf_min=f"{min(DS[v]['gflops'] for v in VERS):.1f}" if DS else None, gf_max=f"{max(DS[v]['gflops'] for v in VERS):.1f}" if DS else None,
-         time_min=f"{min(DS[v]['sec_per_scan'] for v in VERS):.0f}" if DS else None, time_max=f"{max(DS[v]['sec_per_scan'] for v in VERS):.0f}" if DS else None)
+         time_min=f"{min(DS[v]['sec_per_scan'] for v in VERS):.0f}" if DS and all(DS[v].get('sec_per_scan') is not None for v in VERS) else None,
+         time_max=f"{max(DS[v]['sec_per_scan'] for v in VERS):.0f}" if DS and all(DS[v].get('sec_per_scan') is not None for v in VERS) else None)
 V.update(e2e_nc=E2["n_cancer"] if E2 else None, e2e_nb=n_(E2["n_benign"]) if E2 else None, e2e_miss_best=pc(E2["miss_best"]) if E2 else None,
          e2e_miss_ens=pc(E2["miss_ens"]) if E2 else None, e2e_auc_a=f2(E2["auc_a"]) if E2 else None, e2e_auc_b=f2(E2["auc_b"]) if E2 else None,
          e2e_d=s3(E2["dauc"]) if E2 else None, e2e_dci=ci3s(E2["dauc_ci"]) if E2 else None)
@@ -108,6 +109,9 @@ A_ = OF["strata"]["all"]; br = A_["by_radius"]
 V.update(off_n=n_(A_["n"]), off_mal=A_["malignant"], off_auc0=f2(br["0"]["auc_mean_dir"]), off_auc8=f2(br["8"]["auc_mean_dir"]), off_w8=f2(br["8"]["auc_worst_dir"]))
 for r in ("2", "4", "6", "8"): V[f"off_d{r}"] = s3(br[r]["dauc_mean_dir"])
 V["off_loss4"] = f3(max(0.0, -br["2"]["dauc_mean_dir"], -br["4"]["dauc_mean_dir"]))
+OC = J("offset_ci")  # src/offset_ci.py: CI of the mean-over-directions dAUC
+V["off_dci8"] = ci3s(OC["strata"]["all"]["by_radius"]["8"]["dauc_mean_dir_ci"]) if OC else None
+V["off_dci4"] = ci3s(OC["strata"]["all"]["by_radius"]["4"]["dauc_mean_dir_ci"]) if OC else None
 V["off_dm8"] = s3(br["8"]["auc_of_mean_score"] - br["0"]["auc_of_mean_score"]); V["off_dmci8"] = ci3s(br["8"]["dauc_ci_meanscore"])
 for t, k in (("solid", "sol"), ("subsolid", "sub")):
     s = OF["strata"][t]; V.update({f"off_n_{k}": s["n"], f"off_mal_{k}": s["malignant"], f"off_{k}_d8": s3(s["by_radius"]["8"]["dauc_mean_dir"])})

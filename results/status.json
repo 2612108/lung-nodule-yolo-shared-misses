@@ -1,0 +1,11 @@
+{
+ "mamba_yolo": null,
+ "log": [],
+ "auto": {
+  "mamba_runs_found": [],
+  "checked": "2026-12-10"
+ },
+ "notes": [
+  "As of the last check, no Mamba-YOLO run exists in runs/ and none is queued in run_queue2.sh (seed-0 queue: 8 ultralytics versions)."
+ ]
+}

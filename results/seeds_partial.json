@@ -1,0 +1,12 @@
+{
+ "n_versions_3seeds": 0,
+ "versions_3seeds": [],
+ "per_version": {},
+ "or_lidc_merged": null,
+ "or_lidc_merged_ci": null,
+ "or_nlst_merged": null,
+ "notes": [
+  "Seed merging = protocol section 3 rule (fuse.py). Threshold for merged candidates: 1 FP/scan on lidc_val.",
+  "Seed 1-2 candidate files require detect.py runs for seeds 1 and 2 (not in run_queue2.sh as of 10/12/2026)."
+ ]
+}

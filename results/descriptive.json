@@ -1,0 +1,63 @@
+{
+ "v5n": {
+  "config": "yolov5nu.yaml",
+  "params": 2508659,
+  "gflops": 4.59,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "v6n": {
+  "config": "yolov6n.yaml",
+  "params": 4238243,
+  "gflops": 7.55,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "v8n": {
+  "config": "yolov8n.yaml",
+  "params": 3011043,
+  "gflops": 5.24,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "v9t": {
+  "config": "yolov9t.yaml",
+  "params": 2005603,
+  "gflops": 5.02,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "v10n": {
+  "config": "yolov10n.yaml",
+  "params": 2707430,
+  "gflops": 5.4,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "11n": {
+  "config": "yolo11n.yaml",
+  "params": 2590035,
+  "gflops": 4.15,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "12n": {
+  "config": "yolo12n.yaml",
+  "params": 2568243,
+  "gflops": 4.55,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "26n": {
+  "config": "yolo26n.yaml",
+  "params": 2504190,
+  "gflops": 3.74,
+  "sec_per_scan": null,
+  "cpu_sec_per_scan_e2e": null
+ },
+ "notes": [
+  "GFLOPs at 512x512 input (ultralytics get_flops, thop).",
+  "sec_per_scan (GPU) is null: no timing in detect logs; no GPU timing run.",
+  "cpu_sec_per_scan_e2e: wall time per NLST scan of the niced CPU detection in end_to_end.py (8 threads, shared machine); descriptive only."
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "versions": [
+  "v8n",
+  "11n",
+  "26n"
+ ],
+ "n_boot": 2000,
+ "val_cpm": {
+  "v8n": 0.859504132231405,
+  "11n": 0.8618654073199528,
+  "26n": 0.8323494687131052
+ },
+ "best": "11n",
+ "cpm": {
+  "v8n": {
+   "lidc_test": 0.7727546714888487,
+   "nlst501": 0.48395958879829853
+  },
+  "11n": {
+   "lidc_test": 0.7733574442435202,
+   "nlst501": 0.4747429989365473
+  },
+  "26n": {
+   "lidc_test": 0.7661241711874623,
+   "nlst501": 0.46100673520028357
+  }
+ },
+ "cpm_ci": {
+  "v8n": {
+   "lidc_test": [
+    0.7112695078031213,
+    0.8146430124899025
+   ],
+   "nlst501": [
+    0.44880629571608166,
+    0.5148467225437903
+   ]
+  },
+  "11n": {
+   "lidc_test": [
+    0.7251840495234237,
+    0.8284572599531617
+   ],
+   "nlst501": [
+    0.4341191151393811,
+    0.5175199656381109
+   ]
+  },
+  "26n": {
+   "lidc_test": [
+    0.7057776247381082,
+    0.8121005739326017
+   ],
+   "nlst501": [
+    0.43275110383602794,
+    0.4903979430470242
+   ]
+  }
+ },
+ "ensemble": {
+  "lidc_test": {
+   "cpm": 0.8016877637130803,
+   "cpm_ci": [
+    0.7619047619047619,
+    0.8542714288597317
+   ],
+   "best": "11n",
+   "diff_vs_best": 0.028330319469560106,
+   "ci": [
+    0.00716974627688931,
+    0.05418896835922701
+   ]
+  },
+  "nlst501": {
+   "cpm": 0.5232187167671039,
+   "cpm_ci": [
+    0.48866342636810167,
+    0.5604069979475813
+   ],
+   "best": "11n",
+   "diff_vs_best": 0.04847571783055654,
+   "ci": [
+    0.029347837848131657,
+    0.07370102933105273
+   ]
+  }
+ },
+ "notes": [
+  "Participant bootstrap, 2,000 resamples, seed 13 (protocol gives no number for Secondary 2).",
+  "Best version chosen on lidc_val CPM (not on test).",
+  "Ensemble = fuse.py: protocol section 3 seed-merging rule (5 mm, mean score over members, missing = 0) applied to versions.",
+  "Holm not applied: the protocol asks for Holm only in Secondary 1 (analyze.py).",
+  "Ensemble members: ['v8n', '11n', '26n'] (PARTIAL: fewer than 8 versions)"
+ ]
+}
