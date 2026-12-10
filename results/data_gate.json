@@ -1,0 +1,34 @@
+{
+ "lidc_scans": 1018,
+ "lidc_scans_thk_le2.5": 897,
+ "luna16_style_nodules": 1192,
+ "scans_with_nodule": 608,
+ "by_type": {
+  "solid": 1002,
+  "partsolid": 102,
+  "nonsolid": 88
+ },
+ "by_size": {
+  "6-<10": 596,
+  "10-<20": 343,
+  ">=20": 143,
+  "3-<6": 110
+ },
+ "type_x_size": {
+  "nonsolid|3-<6": 11,
+  "nonsolid|6-<10": 42,
+  "nonsolid|10-<20": 30,
+  "nonsolid|>=20": 5,
+  "partsolid|3-<6": 10,
+  "partsolid|6-<10": 39,
+  "partsolid|10-<20": 30,
+  "partsolid|>=20": 23,
+  "solid|3-<6": 89,
+  "solid|6-<10": 515,
+  "solid|10-<20": 283,
+  "solid|>=20": 115
+ },
+ "nlst501_lesions": 3291,
+ "nlst501_series": 492,
+ "nlst501_series_with_volume": 492
+}

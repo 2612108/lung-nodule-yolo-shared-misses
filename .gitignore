@@ -1,0 +1,11 @@
+venv/
+data/
+runs/
+weights/
+*.npy
+*.npz
+*.pt
+*.pdf
+*.png
+__pycache__/
+logs/
