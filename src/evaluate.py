@@ -9,8 +9,8 @@ H = os.path.expanduser("~/paper13"); D = f"{H}/data"; FPS = [0.125, 0.25, 0.5, 1
 def refs_for(set_):
     if set_.startswith("lidc"):
         N = pd.read_csv(f"{D}/meta/nodules.csv"); N = N[N.split == set_.split("_")[1]]
-        return N.rename(columns={"scan": "scan"}).assign(set=set_)[["scan", "row", "col", "z_mm", "diameter", "type", "ref", "malignancy"]].assign(label=np.nan)
-    N = pd.read_csv(f"{D}/meta/nlst501_refs.csv"); return N.rename(columns={"series": "scan"})[["scan", "row", "col", "z_mm", "diameter", "type", "ref", "label"]].assign(malignancy=np.nan)
+        return N[["scan", "patient", "row", "col", "z_mm", "diameter", "type", "ref", "malignancy"]].assign(label=np.nan)
+    N = pd.read_csv(f"{D}/meta/nlst501_refs.csv"); return N.rename(columns={"series": "scan", "PatientID": "patient"})[["scan", "patient", "row", "col", "z_mm", "diameter", "type", "ref", "label"]].assign(malignancy=np.nan)
 def match(set_, ver, seed):
     C = pd.read_csv(f"{D}/cand/{ver}_s{seed}_{set_}.csv"); R = refs_for(set_).reset_index(drop=True)
     sp = C.groupby("scan").spacing.first().to_dict(); R["sp"] = R.scan.map(sp)
