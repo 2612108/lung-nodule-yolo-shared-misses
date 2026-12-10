@@ -192,3 +192,95 @@ Fit risks for paper 13: (a) the **3,500-word body limit** is tight for 8 detecto
 1. CMPB is stronger on metrics (JIF 6.4, Q1 JCR/SJR vs QIMS JIF ~2.8, Q2) and costs nothing via the subscription route, whereas QIMS needs USD 1,900 or a waiver request.
 2. QIMS fits the clinical subsolid-miss message and an audit design better; CMPB wants a "computing method", caps the body at 3,500 words, and has no recent YOLO lung-nodule papers to anchor reviewers.
 3. Recommendation: try CMPB before QIMS (free, higher tier, fast 20-40 d first decision) if the manuscript is framed as a reusable audit protocol/tool and trimmed to 3,500 words; keep QIMS (with waiver request) as the next fallback. BSPC remains the first choice.
+
+---
+
+## Alternatives check (10/12/2026, BSPC and CMPB excluded: breast papers pending there)
+
+Scope of this check: IJCARS, QIMS, and Medical Engineering & Physics (MEP). **PMB is excluded because the group already had a desk reject there** (coordinator update, 10/12). Springer pages (link.springer.com/journal/11548/*) return a JavaScript challenge to WebFetch and curl, so the IJCARS guide items come from search snippets, marked **(snippet)**. Clarivate JCR was not opened directly. Quartiles come from Peeref's "JCR 2026" profile (= JCR 2025 data, released 2026). JIF values come from bioxbio "2025 (2026 update)" unless the publisher states them.
+
+### A. International Journal of Computer Assisted Radiology and Surgery (IJCARS), Springer / CARS society, ISSN 1861-6410 (print), 1861-6429 (online)
+
+| Item | Finding | Source |
+|---|---|---|
+| SCIE | Yes, SCIE (not SSCI) | https://www.peeref.com/journals/8553 (read) |
+| JIF | **2.8 (JIF 2025)**. History: 2.3 (2024), 2.3 (2023), 3.0 (2022). The Springer page still shows "2.3 (2024)" **(snippet)**. | https://www.bioxbio.com/journal/INT-J-COMPUT-ASS-RAD (read) |
+| JCR quartile | **Surgery Q1; Radiology, Nuclear Medicine & Medical Imaging Q2; Engineering, Biomedical Q3** (JCR 2026 release) | peeref.com/journals/8553 (read); LetPub gives the same pattern **(snippet)** |
+| Publishing model | **Hybrid** (Springer Open Choice). **The subscription route has no APC.** | OpenAlex source s181408163 and Univ. Pisa list "hybrid" **(snippet)** |
+| APC (OA only) | About **USD 4,390** (OpenAlex estimate, **unverified** on Springer). No journal-specific waiver for hybrid OA; Springer Nature hybrid waivers do not normally apply. This does not matter on the subscription route. | OpenAlex **(snippet)** |
+| Article types | Original articles, review articles, short communications, editorials, letters to the editor. A separate category, "Innovative Clinical Investigations" (ICI), covers how IT tools are embedded into clinical practice. | Springer submission guidelines **(snippet)**; https://cars-int.org/cars-journal/journal-of-cars/ (read) |
+| Length limits | Original article: **recommended 3,000-5,000 words *including* abstract, references, title page, figure captions and tables**. Short communication: 1,500-3,000 words. No separate figure or reference cap was found. An IPCAI call cites "max 12 pages" for IJCARS-format papers. | Springer submission guidelines **(snippet)**; IPCAI 2023/2025 calls **(snippet)** |
+| Abstract | **Structured: Purpose / Methods / Results / Conclusion**, about 200-300 words in the current guide. IPCAI calls cite 250 words or fewer. | Springer guide **(snippet)**; IPCAI 2023 call **(snippet)** |
+| Review model | **Unverified.** A SciSpace template page says "double-anonymous"; the MICCAI special issues were double-blind and IPCAI 2024 was single-blind. Prepare an anonymized manuscript plus a separate title page to be safe. | scispace.com IJCARS template **(snippet)**; IJCARS IPCAI 2024 editorial 10.1007/s11548-024-03198-9 **(snippet)** |
+| Required files | Springer standard **(unverified for IJCARS)**: title page, manuscript, separate figures, statements on competing interests, ethics (public data), data availability, and an AI-use statement in Methods if applicable. Submission is via Editorial Manager (www.editorialmanager.com/cars). | cars-int.org (read); Springer standard |
+| Time to first decision | Springer journal page: **median 7 days submission to first decision** **(snippet)**. LetPub: review 6-12 weeks, "slow" (peeref, read). | springer.com/11548 **(snippet)**; peeref (read) |
+| Scope for evaluation/audit | Topic list includes **"CAD for breast, prostate, chest, colon, skeletal, liver, brain, and vascular imaging"** and **"Methods of validation and verification"**. CARS also says the journal publishes "providers' experiences, patient outcomes, economic and ethical considerations, and **scientific/medical validation results**." | springer.com/journal/11548/aims-and-scope **(snippet)**; cars-int.org (read) |
+
+Fit: good. Chest CAD and validation are named in the scope. Main risk: the **5,000-word cap includes references and captions**, so the paper must be cut from about 5,000 body words to about 3,800 body words plus references, with secondary strata moved to the supplement. The surgery/intervention orientation means a CT-screening detector audit is not core, but chest CAD is listed.
+
+### B. Quantitative Imaging in Medicine and Surgery (QIMS), AME, ISSN 2223-4292 (update to Section 3)
+
+| Item | Finding | Source |
+|---|---|---|
+| SCIE | Yes, SCIE | peeref.com/journals/10437 (read) |
+| JIF | **2.8 (2025 citation year)** | https://qims.amegroups.org/announcement/view/10127 (read) |
+| JCR quartile | **Radiology, Nuclear Medicine & Medical Imaging Q2** (JCR 2026 release). The AME announcement does not name the quartile. | peeref.com/journals/10437 (read) |
+| Model / APC / waiver | Fully OA, **no subscription route**. **USD 1,900**. Half or full waiver can be requested at initial submission. | Section 3 above (APC page read) |
+| Article type / limits | Original Article: no word limit. Structured abstract (Background/Methods/Results/Conclusions), 200-500 words. About 10 figures "sufficient". No reference cap. | Section 3 (guidelines read) |
+| Review model | Double-blind, at least 2 reviewers, plus a statistical reviewer if needed | Section 3 (peer-review page read) |
+| Required files | Title page, anonymized manuscript, separate figures and tables, reporting checklist, ICMJE COI form per author, Data Sharing Statement form (NLST is restricted) | Section 3 (read) |
+| Time | First editorial decision in 3-5 days; review 1-2 months | Section 3 (read) |
+| Scope for evaluation/audit | No sentence names AI, CAD or evaluation studies. Closest: it publishes "papers on medical physics, **image processing**, or biological studies which have apparent clinical relevance", "encourages authors to look at the medical images from a **quantitative angle**", and "also publishes important topics on imaging-based epidemiology, and **debates on research methodology**." | https://qims.amegroups.org/about (read) |
+
+### C. Medical Engineering & Physics (MEP), IPEM, ISSN 1350-4533 (added candidate)
+
+Publisher note: the IOP support site now lists MEP as "published by IOP Publishing on behalf of IPEM". The Elsevier shop page and an IPEM page still show Elsevier. Before submission, check which submission system is live.
+
+| Item | Finding | Source |
+|---|---|---|
+| SCIE | Yes, SCIE | peeref.com/journals/5787 (read) |
+| JIF | **2.4 (JIF 2025)**; 2.3 (2024). 5-year IF 2.5. | bioxbio MED-ENG-PHYS (read); https://shop.elsevier.com/journals/medical-engineering-and-physics/1350-4533 (read) |
+| JCR quartile | **Engineering, Biomedical Q3** (only category) | peeref.com/journals/5787 (read) |
+| Model / APC | **Hybrid. The subscription route is free.** Gold OA APC GBP 2,935 / USD 3,670. Group B countries USD 675, Group A free (Vietnam's group unverified). IPEM members get a 25% discount. | https://publishingsupport.iopscience.iop.org/journals/medical-engineering-physics/about-medical-engineering-physics/ (read) |
+| Article type / limits | Original research ≤10,000 words (excluding abstract, captions, references), ≤12 figures. Notes ≤3,500 words. Letters ≤2,000 words / 5 figures. | IOP about page (read) |
+| Abstract | Length/format not stated on the page (**unverified**) | - |
+| Review model | Single- or double-anonymous, **author's choice** | IOP about page (read) |
+| Required files | Not listed on the page. IOP standard (**unverified**): manuscript, figures, data availability statement, competing interests. | - |
+| Time | First decision not stated. "Accept articles in under 120 days." | IOP about page (read) |
+| Scope for evaluation/audit | "provides a forum for the publication of the latest developments in biomedical engineering ... applying physics and engineering principles to medical devices and technology, with the ultimate aim of producing improvements in the quality of health care." "Topics covered include biomechanics, biomaterials, mechanobiology, rehabilitation engineering" and biomedical signal processing. **Imaging, image analysis, AI and CAD are not mentioned.** | shop.elsevier.com (read); IOP about page (read) |
+
+Fit: **poor**. The scope is devices, biomechanics and signal processing; a CT detector audit is off-scope. It also has the lowest quartile (Q3). Not recommended.
+
+### D. PMB
+
+Excluded: the group had an earlier desk reject there.
+
+### E. Comparison
+
+| Journal | SCIE | JIF 2025 | JCR Q (best) | Free route | Scope names CAD/validation | Length fit | First decision |
+|---|---|---|---|---|---|---|---|
+| **IJCARS** | yes | 2.8 | Q1 Surgery / Q2 Radiology / Q3 BME | **yes** | **yes (chest CAD, validation)** | tight (≤5,000 incl. refs) | ~7 d median |
+| QIMS | yes | 2.8 | Q2 Radiology | waiver request only (USD 1,900) | indirect (image processing, methodology) | no limit | 3-5 d desk |
+| MEP | yes | 2.4 | Q3 BME | yes | no | ample | n/a |
+
+### F. Best fit = IJCARS: own-journal papers 2023-2026
+
+Each was checked on https://api.crossref.org/works/<DOI> on 10/12/2026: title, container-title "International Journal of Computer Assisted Radiology and Surgery" and year all match. All are journal articles, not preprints.
+
+1. Hirsch et al. Lung nodule detection and segmentation in chest CT from model-generated supervision. *Int J CARS* 2026 (online 04/12/2026, no volume yet). doi:10.1007/s11548-026-03818-6 (closest: CT nodule detection)
+2. Hanaoka et al. Detection of pulmonary nodules in chest radiographs: novel cost function for effective network training with purely synthesized datasets. *Int J CARS* 2024;19(10):1991-2000. doi:10.1007/s11548-024-03227-7
+3. Urata et al. Generation of chest CT pulmonary nodule images by latent diffusion models using the LIDC-IDRI dataset. *Int J CARS* 2026;21(11):2295-2300. doi:10.1007/s11548-026-03754-5 (uses LIDC-IDRI)
+4. Nagao et al. Visual question answering-based image-finding generation for pulmonary nodules on chest CT from structured annotations. *Int J CARS* 2026;21(9):1981-1987. doi:10.1007/s11548-026-03608-0
+5. Zhan et al. A semantic fidelity interpretable-assisted decision model for lung nodule classification. *Int J CARS* 2024;19(4):625-633 (online 2023). doi:10.1007/s11548-023-03043-5
+6. Rikhari et al. Improving lung nodule segmentation in thoracic CT scans through the ensemble of 3D U-Net models. *Int J CARS* 2024;19(10):2089-2099. doi:10.1007/s11548-024-03222-y (ensemble angle, which relates to shared misses)
+7. Wang et al. Multi-scale dense selective network based on border modeling for lung nodule segmentation. *Int J CARS* 2023;18(5):845-853. doi:10.1007/s11548-022-02817-7
+8. Olesinski et al. Annotation-efficient deep learning detection and measurement of mediastinal lymph nodes in CT. *Int J CARS* 2026;21(1):103-113 (online 2025). doi:10.1007/s11548-025-03513-y (CT lesion detector)
+
+Observation: IJCARS has **no YOLO lung-nodule paper and no multi-detector benchmark in 2023-2026** (Crossref ISSN-filtered search: 14 hits for "lung nodule" since 2023, mostly segmentation/classification). Citation precedents are thinner than in BSPC/QIMS, and our paper would be the first detector failure audit there. Only first authors and titles were verified; read the abstracts before citing each paper for a specific claim.
+
+### G. Ranked recommendation (among these alternatives)
+
+1. **IJCARS.** SCIE, JIF 2.8, Q1 Surgery / Q2 Radiology, free subscription route, and its scope explicitly lists chest CAD and "methods of validation and verification", which is the best scope match for a detector audit with no new architecture. Fast desk decision (~7 d). Cost: cut to ≤5,000 words *including* references and captions, write a structured Purpose/Methods/Results/Conclusion abstract, and anonymize as a precaution. Confirm the review model and abstract length on the live Springer guide in a browser.
+2. **QIMS.** Same JIF (2.8, Q2), the best clinical readership for the subsolid-miss message, no word limit, double-blind, and denser nodule-AI literature. But it is fully OA at USD 1,900, so it is viable only with a full waiver granted at submission (no-funding rule).
+3. **MEP.** SCIE but Q3 (JIF 2.4), and the scope (devices, biomechanics, signal processing) does not cover imaging CAD. Not recommended.
+4. PMB: excluded (earlier group desk reject).
