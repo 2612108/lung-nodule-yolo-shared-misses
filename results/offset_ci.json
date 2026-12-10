@@ -1,0 +1,191 @@
+{
+ "radii_mm": [
+  0,
+  2,
+  4,
+  6,
+  8
+ ],
+ "n_directions": 26,
+ "n_boot": 2000,
+ "strata": {
+  "all": {
+   "n": 6163,
+   "malignant": 555,
+   "by_radius": {
+    "2": {
+     "dauc_mean_dir": -0.00035740571582232317,
+     "dauc_mean_dir_ci": [
+      -0.0010876406732870409,
+      0.0005180479529011181
+     ],
+     "dauc_worst_dir": -0.0023762707072264577,
+     "dauc_worst_dir_ci": [
+      -0.0047971531334167015,
+      -0.001501007682336487
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "4": {
+     "dauc_mean_dir": -0.0030449397603462547,
+     "dauc_mean_dir_ci": [
+      -0.004370100167368524,
+      -0.0016777736551488928
+     ],
+     "dauc_worst_dir": -0.006858284818341831,
+     "dauc_worst_dir_ci": [
+      -0.011458800560675525,
+      -0.0048481660811358525
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "6": {
+     "dauc_mean_dir": -0.006766525249050193,
+     "dauc_mean_dir_ci": [
+      -0.00878842373372223,
+      -0.004687255009741749
+     ],
+     "dauc_worst_dir": -0.01572913855367486,
+     "dauc_worst_dir_ci": [
+      -0.022177583617153447,
+      -0.011484557476164475
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "8": {
+     "dauc_mean_dir": -0.020776582162102764,
+     "dauc_mean_dir_ci": [
+      -0.02435943610753915,
+      -0.017038118948341067
+     ],
+     "dauc_worst_dir": -0.03809422832247367,
+     "dauc_worst_dir_ci": [
+      -0.048502730620874394,
+      -0.030947901654350646
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    }
+   }
+  },
+  "solid": {
+   "n": 4468,
+   "malignant": 276,
+   "by_radius": {
+    "2": {
+     "dauc_mean_dir": 0.00024700988558135073,
+     "dauc_mean_dir_ci": [
+      -0.00040995270128279246,
+      0.0009554606330329339
+     ],
+     "dauc_worst_dir": -0.0014174687465426938,
+     "dauc_worst_dir_ci": [
+      -0.0037066009423998734,
+      -0.0007956255478639653
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "4": {
+     "dauc_mean_dir": -0.0016318675429973784,
+     "dauc_mean_dir_ci": [
+      -0.0029661277243265725,
+      -0.00026329075071431066
+     ],
+     "dauc_worst_dir": -0.004163382287863615,
+     "dauc_worst_dir_ci": [
+      -0.008577365285572033,
+      -0.003069966149615764
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "6": {
+     "dauc_mean_dir": -0.00460270119546069,
+     "dauc_mean_dir_ci": [
+      -0.006682221562431856,
+      -0.0024258330950167354
+     ],
+     "dauc_worst_dir": -0.014024297488660187,
+     "dauc_worst_dir_ci": [
+      -0.01969101622761945,
+      -0.009563533251370672
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "8": {
+     "dauc_mean_dir": -0.018114977990672854,
+     "dauc_mean_dir_ci": [
+      -0.021975471993262972,
+      -0.014013812019038526
+     ],
+     "dauc_worst_dir": -0.03693888981081972,
+     "dauc_worst_dir_ci": [
+      -0.04601158898906283,
+      -0.028557302349978837
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    }
+   }
+  },
+  "subsolid": {
+   "n": 741,
+   "malignant": 69,
+   "by_radius": {
+    "2": {
+     "dauc_mean_dir": 0.0017045906991558502,
+     "dauc_mean_dir_ci": [
+      -0.000980115273406565,
+      0.00504483956118106
+     ],
+     "dauc_worst_dir": -0.007311076604554878,
+     "dauc_worst_dir_ci": [
+      -0.01414612995193076,
+      -0.003550110574120264
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "4": {
+     "dauc_mean_dir": -0.0019235746137922227,
+     "dauc_mean_dir_ci": [
+      -0.005870953328422859,
+      0.0019878763531705995
+     ],
+     "dauc_worst_dir": -0.016843512767425795,
+     "dauc_worst_dir_ci": [
+      -0.028182786900461894,
+      -0.010399976622536458
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "6": {
+     "dauc_mean_dir": -0.006464172904390275,
+     "dauc_mean_dir_ci": [
+      -0.011631454915593104,
+      -0.0011781236828465192
+     ],
+     "dauc_worst_dir": -0.028662008281573503,
+     "dauc_worst_dir_ci": [
+      -0.044735301118611265,
+      -0.01924414948473733
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    },
+    "8": {
+     "dauc_mean_dir": -0.01926560758082485,
+     "dauc_mean_dir_ci": [
+      -0.027883659633629314,
+      -0.010542245451421942
+     ],
+     "dauc_worst_dir": -0.05070307108350591,
+     "dauc_worst_dir_ci": [
+      -0.07394692130783259,
+      -0.036848210480468
+     ],
+     "check_auc_mean_dir_vs_reported": 0.0
+    }
+   }
+  }
+ },
+ "notes": [
+  "CI = 2.5th/97.5th percentiles of participant-bootstrap (2,000, seed 13) values of mean_d AUC(offset r, direction d) - AUC(0 mm), computed on the same resample for all directions.",
+  "Per-direction scores recomputed with offset_robustness.score_all (identical code and checkpoints); the check field compares the recomputed mean-direction AUC with results/offset_robustness.json."
+ ]
+}
