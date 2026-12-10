@@ -73,3 +73,6 @@ No images, IDs, per-patient tables or weights in the repository (private until s
 - Data-loader workers set to 4 from the second run on (I/O only; no change to model, data or augmentation).
 - 2026-12-11 note: the first run (v8n seed 0) was interrupted after 30 epochs for a hardware change (machine shutdown) and is resumed
   from its last checkpoint with identical arguments (ultralytics resume); no setting changed.
+- 2026-12-10 clarification of Secondary 4 (before it is run): the classifier is the bài 12 M1 3D CNN (3 seeds x 5 participant folds,
+  trained on LUNA25 only, scored out-of-fold); offsets r = 2, 4, 6, 8 mm along the 26 directions of the 3x3x3 neighbourhood, rounded to
+  whole voxels; runs on CPU (does not use the GPU). Bootstrap for this secondary endpoint: 2,000 participant resamples.
