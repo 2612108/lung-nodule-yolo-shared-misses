@@ -64,3 +64,10 @@ No images, IDs, per-patient tables or weights in the repository (private until s
 
 ## Amendment log
 (none)
+
+### Amendment 1 — 2026-12-11, run order and seeds (written after 2 epochs of the first run; no test or detection result seen)
+- Measured speed: about 3.6 min per epoch (I/O-bound on the 23-GB RAM machine), i.e. up to 6 h per run and up to 6 days for 24 runs.
+- Seed 0 is trained first for all 8 versions (order: v8n, 11n, 26n, v5n, v10n, 12n, v9t, v6n). The PRIMARY and all secondary analyses use
+  seed 0. Seeds 1 and 2 are then trained in the same order as time allows and are used only for a seed-variability sensitivity analysis
+  (the seed-merging rule of section 3 applies there). This replaces "3 seeds" as the primary unit; the recipe itself is unchanged.
+- Data-loader workers set to 4 from the second run on (I/O only; no change to model, data or augmentation).

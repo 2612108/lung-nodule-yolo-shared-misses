@@ -12,7 +12,7 @@ def main(ver, seed):
     if not os.path.exists(data):
         open(data, "w").write(f"path: {H}/data/yolo\ntrain: images/train\nval: images/val\nnames:\n  0: nodule\n")
     m = YOLO(VERS[ver]); t0 = time.time()
-    m.train(data=data, epochs=100, imgsz=512, batch=32, seed=seed, deterministic=True, patience=30, workers=8,
+    m.train(data=data, epochs=100, imgsz=512, batch=32, seed=seed, deterministic=True, patience=30, workers=4,
             project=f"{H}/runs", name=f"{ver}_s{seed}", exist_ok=True, plots=False, verbose=False)
     json.dump(dict(version=ver, seed=seed, weights=VERS[ver], train_s=round(time.time() - t0)),
               open(f"{H}/runs/{ver}_s{seed}/run_info.json", "w"), indent=1)
