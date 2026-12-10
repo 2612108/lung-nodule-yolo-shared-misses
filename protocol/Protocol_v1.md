@@ -71,3 +71,5 @@ No images, IDs, per-patient tables or weights in the repository (private until s
   seed 0. Seeds 1 and 2 are then trained in the same order as time allows and are used only for a seed-variability sensitivity analysis
   (the seed-merging rule of section 3 applies there). This replaces "3 seeds" as the primary unit; the recipe itself is unchanged.
 - Data-loader workers set to 4 from the second run on (I/O only; no change to model, data or augmentation).
+- 2026-12-11 note: the first run (v8n seed 0) was interrupted after 30 epochs for a hardware change (machine shutdown) and is resumed
+  from its last checkpoint with identical arguments (ultralytics resume); no setting changed.

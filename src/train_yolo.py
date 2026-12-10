@@ -11,7 +11,12 @@ def main(ver, seed):
     data = f"{H}/data/yolo/dataset.yaml"
     if not os.path.exists(data):
         open(data, "w").write(f"path: {H}/data/yolo\ntrain: images/train\nval: images/val\nnames:\n  0: nodule\n")
-    m = YOLO(VERS[ver]); t0 = time.time()
+    last = f"{H}/runs/{ver}_s{seed}/weights/last.pt"; t0 = time.time()
+    if os.path.exists(last):  # interrupted run (e.g. machine shutdown): resume the same run with its saved arguments
+        YOLO(last).train(resume=True)
+        json.dump(dict(version=ver, seed=seed, weights=VERS[ver], resumed=True, train_s_after_resume=round(time.time() - t0)),
+                  open(f"{H}/runs/{ver}_s{seed}/run_info.json", "w"), indent=1); return
+    m = YOLO(VERS[ver])
     m.train(data=data, epochs=100, imgsz=512, batch=32, seed=seed, deterministic=True, patience=30, workers=4,
             project=f"{H}/runs", name=f"{ver}_s{seed}", exist_ok=True, plots=False, verbose=False)
     json.dump(dict(version=ver, seed=seed, weights=VERS[ver], train_s=round(time.time() - t0)),
