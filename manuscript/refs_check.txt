@@ -1,0 +1,37 @@
+nlst | crossref | 2011 | reduced lung-cancer mortality with low-dose computed tomographic screening
+macmahon | crossref | 2017 | guidelines for management of incidental pulmonary nodules detected on                    c
+setio | crossref | 2017 | validation, comparison, and combination of algorithms for automatic detection of pulmonary
+niemeijer | crossref | 2011 | on combining computer-aided detection systems
+jacobs14 | crossref | 2014 | automatic detection of subsolid pulmonary nodules in thoracic computed tomography images
+paramasamy | crossref | 2025 | validation of a commercially available cad-system for lung nodule detection and characteri
+watanabe | crossref | 2026 | diagnostic performance of commercial ai systems versus participating radiologists for pulm
+kondrashova | crossref | 2024 | comparison of ai software tools for automated detection, quantification and categorization
+ardila | crossref | 2019 | end-to-end lung cancer screening with three-dimensional deep learning on low-dose chest co
+liao | crossref | 2019 | evaluate the malignancy of pulmonary nodules using the 3-d deep leaky noisy-or network
+venk21 | crossref | 2021 | deep learning for malignancy risk estimation of pulmonary nodules                     dete
+luna25 | crossref | 2026 | benchmarking of ai and radiologists for indeterminate lung nodule                     mali
+chou | crossref | 2026 | inter-slice representation outweighs bounding-box supervision extent in lightweight 2.5d p
+resendiz | crossref | 2026 | anatomical-contextual yolov8–yolov12 framework for pulmonary nodule detection in ct: multi
+aruk | crossref | 2025 | performance evaluation of different yolo models for lung nodule detection
+huang | crossref | 2025 | deep learning object detection-based early detection of lung cancer
+teng | crossref | 2026 | an enhanced mamba-based yolov12 model featuring dual-stage sparse attention and enhanced i
+yolov9 | crossref | 2024 | yolov9: learning what you want to learn using programmable gradient information
+yolov10 | crossref | 2024 | yolov10: real-time end-to-end object detection
+yolov12 | crossref | 2025 | yolov12: attention-centric real-time object detectors
+ij_hirsch | crossref | 2026 | lung nodule detection and segmentation in chest ct from model-generated supervision
+ij_hanaoka | crossref | 2024 | detection of pulmonary nodules in chest radiographs: novel cost function for effective net
+ij_urata | crossref | 2026 | generation of chest ct pulmonary nodule images by latent diffusion models using the lidc-i
+ij_nagao | crossref | 2026 | visual question answering-based image-finding generation for pulmonary nodules on chest ct
+ij_rikhari | crossref | 2024 | improving lung nodule segmentation in thoracic ct scans through the ensemble of 3d u-net m
+ij_olesinski | crossref | 2026 | annotation-efficient deep learning detection and measurement of mediastinal lymph nodes in
+lidc | crossref | 2011 | the lung image database consortium (lidc) and image database resource initiative (idri): a
+lidcds | doi.org | 2015 | data from lidc-idri
+nlsttcia | doi.org | 2013 | national lung screening trial (nlst)
+lidcnlst | doi.org | 2026 | lidc-idri-like multi-reader annotations of lung nodules on nlst ct scans (lidc-annot-nlst5
+luna25img | doi.org | 2025 | the luna25 challenge: public training and development set - imaging data
+luna25ann | doi.org | 2025 | the luna25 challenge: public training and development set - annotation data
+sybilds | doi.org | 2025 | nlst-sybil: expert annotations of tumor regions in the nlst ct images
+nlstseg | doi.org | 2025 | nlstseg: expert lesion segmentations and radiomics features for nlst ct images
+pylidc | crossref | 2016 | lung nodule malignancy classification using only radiologist-quantified image features as 
+liang | crossref | 1986 | longitudinal data analysis using generalized linear models
+kuncheva | crossref | 2003 | measures of diversity in classifier ensembles and their relationship with the ensemble acc

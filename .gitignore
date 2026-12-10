@@ -9,3 +9,6 @@ weights/
 *.png
 __pycache__/
 logs/
+manuscript/out/
+manuscript/refs_cache.json
+manuscript/figures/
