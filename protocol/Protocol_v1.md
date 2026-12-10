@@ -76,3 +76,13 @@ No images, IDs, per-patient tables or weights in the repository (private until s
 - 2026-12-10 clarification of Secondary 4 (before it is run): the classifier is the bài 12 M1 3D CNN (3 seeds x 5 participant folds,
   trained on LUNA25 only, scored out-of-fold); offsets r = 2, 4, 6, 8 mm along the 26 directions of the 3x3x3 neighbourhood, rounded to
   whole voxels; runs on CPU (does not use the GPU). Bootstrap for this secondary endpoint: 2,000 participant resamples.
+
+### Amendment 2 — 2026-12-10, pipeline bug fix (disclosure)
+- While checking the first evaluation output (YOLOv8n seed 0: lidc_test CPM 0.41, nlst501 CPM 0.25; per-type sensitivities were also
+  printed), sensitivity plateaued below 0.5 even at 8 FP/scan and 18% of nodules >= 20 mm had no candidate. Slice-level inference
+  showed these nodules WERE detected (confidence 0.5-0.8). Cause: a coding error in detect.link(): a 3D track whose last box was more
+  than one slice before the next slice with any box was discarded instead of being kept. Fixed (tracks are now always kept), unit-tested,
+  and raw 2D boxes are now saved so that linking can be audited without re-inference.
+- All candidate files made with the faulty code (v8n and 11n) are set aside in data/cand/buggy_linking_20261210/ (not used) and the
+  inference is rerun for every version. No endpoint, threshold rule, hit rule, analysis or model was changed. The v8n test numbers
+  above were seen before the fix; no decision depended on them. This deviation will be reported in the paper.

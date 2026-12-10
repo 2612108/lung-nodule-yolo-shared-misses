@@ -20,7 +20,7 @@ def link(boxes, sp):
         cur = boxes[boxes[:, 0] == z]; new_open = []; used = set()
         for t in open_:
             last = t[-1]
-            if z - last[0] > 1: continue
+            if z - last[0] > 1: tracks.append(t); continue  # track ended before this slice: keep it (bug fix 10/12)
             d = np.hypot(cur[:, 1] - last[1], cur[:, 2] - last[2]) * sp
             thr = np.maximum(np.maximum(cur[:, 3], last[3]) * sp, 3.0)
             ok = [i for i in np.argsort(d) if d[i] <= thr[i] and i not in used]
@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--device", default="0"); ap.add_argument("--limit", type=int, default=0); a = ap.parse_args()
     from ultralytics import YOLO
     m = YOLO(f"{H}/runs/{a.ver}_s{a.seed}/weights/best.pt")
-    os.makedirs(f"{D}/cand", exist_ok=True); out = f"{D}/cand/{a.ver}_s{a.seed}_{a.set}.csv"; rows = []
+    os.makedirs(f"{D}/cand", exist_ok=True); out = f"{D}/cand/{a.ver}_s{a.seed}_{a.set}.csv"; rows = []; allboxes = []
     scans = scans_for(a.set)[: a.limit or None]
     for si, (sid, f) in enumerate(scans):
         z = np.load(f); vol = z["vol"]; z0 = float(z["z0"]); sp = float(z["spacing"]); Z = vol.shape[2]; boxes = []
@@ -54,9 +54,11 @@ def main():
                 xy = r.boxes.xyxy.cpu().numpy(); c = r.boxes.conf.cpu().numpy()
                 for (x1, y1, x2, y2), cf in zip(xy, c):
                     boxes.append([k, (y1 + y2) / 2, (x1 + x2) / 2, max(x2 - x1, y2 - y1) / 2, cf])
+        allboxes.append(np.column_stack([np.full(len(boxes), si), np.array(boxes).reshape(-1, 5)]) if boxes else np.zeros((0, 6)))
         for c in link(np.array(boxes), sp):
             c.update(scan=sid, z_mm=z0 + c["zi"], spacing=sp); rows.append(c)
         if si % 20 == 0: print(si, "/", len(scans), flush=True)
+    np.savez_compressed(out.replace(".csv", "_boxes.npz"), boxes=np.concatenate(allboxes), scans=np.array([s for s, _ in scans]))  # raw 2D boxes [scan_idx, z, row, col, r_px, conf]
     pd.DataFrame(rows).to_csv(out, index=False); print("wrote", out, len(rows), "candidates")
 if __name__ == "__main__":
     main()
