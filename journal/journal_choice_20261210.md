@@ -143,3 +143,52 @@ Only the titles were checked. Cite each paper for what its title/abstract suppor
 7. EJR-AI is not eligible (not SCIE).
 
 Before submission: open the BSPC Guide for Authors in a browser to confirm the review model, graphical-abstract status and current APC (items marked unverified above), and confirm the JCR 2025 quartile in Clarivate.
+
+## CMPB check (10/12/2026)
+
+**Journal:** Computer Methods and Programs in Biomedicine (Elsevier), ISSN 0169-2607, e-ISSN 1872-7565. Do not confuse it with the sister title *CMPB Update* (ISSN 2666-9900), which is gold OA with an APC and has much weaker metrics.
+
+Elsevier pages (Guide for Authors, Aims & scope, Insights, OA options) all returned HTTP 403 to the fetcher. Items marked "(snippet)" come only from search-result text of those pages or from third-party sites. The guide must be opened in a browser before submission.
+
+| Item | Finding | Source |
+|---|---|---|
+| SCIE | Yes. Long-standing SCIE title with JIF categories Computer Science, Interdisciplinary Applications / Theory & Methods; Engineering, Biomedical; Medical Informatics (snippet). Confirm in Clarivate MJL. | ivySCI listing, journalmetrics.org (snippet) |
+| JIF | **6.4 (JCR 2025, released 2026); 5-year 6.2.** History: 4.8 (2024), 4.9 (2023), 6.1 (2022). | shop.elsevier.com journal page (fetched); bioxbio.com (fetched) |
+| JCR quartile | Q1 (Computer Science, Interdisciplinary Applications) (snippet). Quartiles in Engineering, Biomedical and Medical Informatics not confirmed. | ivySCI title, journalmetrics.org (snippet) |
+| Scimago | SJR 2024 = 1.130, **Q1** in Computer Science Applications, Health Informatics and Software (snippet) | dijital.selcuk.edu.tr, scijournal (snippet); scimagojr.com returned 403 |
+| Publishing model | **Hybrid**: subscription journal with optional paid OA. The standard subscription route has no APC (Elsevier hybrid default; MPDL record "hybrid OA"). | MPDL OA record (snippet); shop.elsevier.com |
+| APC (OA only) | **USD 3,320** excl. tax (ScienceDirect journal page, snippet). An older Insights snapshot showed USD 3,180. Not needed if we take the subscription route. | sciencedirect.com (snippet) |
+| Article types | Original research manuscript, Review article, Letter to the Editor | scraiber.com (third-party) |
+| Word / ref / figure limits | Original research: **body ≤3,500 words** ("Articles should not normally exceed 3500 words excluding abstract of 350 words"); **≤50 references**; no display-item limit stated. Review: 4,000 words. Letter: 1,500 words, 5 refs, 1 display item. | Guide-for-authors snippet + scraiber.com |
+| Abstract | **Structured, ≤350 words**: Background and Objective(s) / Methods / Results / Conclusions. Minimize abbreviations and cite no references. | Guide-for-authors snippet |
+| Highlights | 3-5 bullets, **≤85 characters each incl. spaces**. The guide says "encouraged", but the EM submission sample lists Highlights as a mandatory upload, so provide them. | Guide snippet; Enago CMPB submission sample |
+| Graphical abstract | Not confirmed for CMPB. The Elsevier default is optional/encouraged. Make one anyway (pipeline figure). | unverified |
+| Review model | **Single-anonymized**. The editor screens first, then a minimum of two reviewers. No double-blind option, so the manuscript need not be anonymized. | Guide-for-authors snippet; sciscribe.dev |
+| Data / code | Elsevier research-data policy applies: a data availability statement is required at submission. CMPB-specific code-sharing wording was not retrieved. Its software-oriented scope means reviewers often ask for code; "code on GitHub at acceptance" fits our repo policy. | unverified for CMPB specifics |
+| Generative AI | Elsevier GenAI policy: a "Declaration of generative AI and AI-assisted technologies in the writing process" section before the references (tool, purpose, authors take responsibility). AI used in the research itself belongs in Methods. | elsevier.com GenAI policy (snippet) |
+| Speed | Insights: **20 d to first decision** (includes desk decisions), 77 d to decision after review, 141 d to acceptance, 4 d acceptance to online (snippet). Elsevier Journal Finder: 40 d first decision. PubMed median 150-152 d submission to acceptance. | ScienceDirect Insights (snippet); manusights; gradsummit; journalmetrics |
+
+**Aims & scope (quoted):** "Computer Methods and Programs in Biomedicine covers computing methodology and software systems derived from computing science for implementation in all aspects of biomedical research and medical practice." The stated aims: "To encourage the development of formal computing methods, and their application in biomedical research and medical practice" and to "stimulate basic research into application software design; to report the state of research of biomedical information processing projects".
+-> The scope does **not** explicitly exclude evaluation/benchmark/audit studies. "Report the state of research of biomedical information processing projects" can cover a systematic failure audit. However, no sentence explicitly welcomes benchmarks, unlike BSPC. The emphasis is on "computing methodology and software", so the cover letter must present the audit protocol (shared-miss analysis, offset-robustness harness, end-to-end cost) as a reusable *computing method/software tool*, not as a ranking of YOLO versions. CMPB has published design-choice / evaluation papers (Kusters 2025 and Guo 2023 below), which are usable precedents.
+
+**CMPB own-journal papers 2023-2026 (each DOI checked on api.crossref.org/works/<DOI>; title, container-title "Computer Methods and Programs in Biomedicine" and year match):**
+
+1. Guo Q, et al. The Gap in the Thickness: Estimating Effectiveness of Pulmonary Nodule Detection in Thick- and Thin-Section CT Images with 3D Deep Neural Networks. *Comput Methods Programs Biomed* 2023;229:107290. doi:10.1016/j.cmpb.2022.107290 (detector **evaluation** study, closest precedent)
+2. Nguyen T, et al. MANet: Multi-branch attention auxiliary learning for lung nodule detection and segmentation. 2023;241:107748. doi:10.1016/j.cmpb.2023.107748
+3. Huang Y, et al. An improved 3-D attention CNN with hybrid loss and feature fusion for pulmonary nodule classification. 2023;229:107278. doi:10.1016/j.cmpb.2022.107278
+4. Liu J, et al. Lung nodule classification using radiomics model trained on degraded SDCT images. 2024;257:108474. doi:10.1016/j.cmpb.2024.108474
+5. Tu S, et al. MUSIOMICS: A multi-region radiomics framework that outperforms single-region analysis in classifying malignant pulmonary nodules. 2026;281:109369. doi:10.1016/j.cmpb.2026.109369
+6. Cai R, et al. Pulmonary nodule growth prediction with anisotropic reaction-diffusion. 2026;284:109443. doi:10.1016/j.cmpb.2026.109443
+7. Baldini C, et al. Improving real-time detection of laryngeal lesions in endoscopic images using a decoupled super-resolution enhanced YOLO. 2025;260:108539. doi:10.1016/j.cmpb.2024.108539 (YOLO in CMPB)
+8. Kusters C, et al. Designing a Computer-Aided Detection system for Barrett's neoplasia: Insights in architectural choices, training strategies and inference approaches. 2025;269:108891. doi:10.1016/j.cmpb.2025.108891 (CAD design/evaluation precedent with no new architecture)
+
+Extra (outside the year window; Crossref issued 2027, vol 289): Weishaupt H, et al. Morphometry-based detection of deep learning faults in glomerular segmentation. doi:10.1016/j.cmpb.2026.109692. It is a failure-audit precedent if a 2027 volume citation is acceptable.
+
+Observation: Crossref journal-filtered searches found **no YOLO lung-nodule detection paper in CMPB 2023-2026** (BSPC has 6+). The nodule literature in CMPB is thinner and skewed toward classification and radiomics. That makes the fit weaker than BSPC, but also means less direct competition.
+
+Fit risks for paper 13: (a) the **3,500-word body limit** is tight for 8 detectors x 2 test sets x 4 secondary analyses, so most strata tables would have to go to the supplement; (b) the ≤50-reference cap is fine; (c) the computing-method emphasis creates desk-reject risk for a "failure audit"; (d) single-anonymized review means no blinding work.
+
+**Verdict vs QIMS:**
+1. CMPB is stronger on metrics (JIF 6.4, Q1 JCR/SJR vs QIMS JIF ~2.8, Q2) and costs nothing via the subscription route, whereas QIMS needs USD 1,900 or a waiver request.
+2. QIMS fits the clinical subsolid-miss message and an audit design better; CMPB wants a "computing method", caps the body at 3,500 words, and has no recent YOLO lung-nodule papers to anchor reviewers.
+3. Recommendation: try CMPB before QIMS (free, higher tier, fast 20-40 d first decision) if the manuscript is framed as a reusable audit protocol/tool and trimmed to 3,500 words; keep QIMS (with waiver request) as the next fallback. BSPC remains the first choice.
