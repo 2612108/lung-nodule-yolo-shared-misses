@@ -1,5 +1,5 @@
 {
- "mamba_yolo": null,
+ "mamba_yolo": "Mamba-YOLO was not trained, so the comparison is limited to the eight ultralytics versions",
  "log": [],
  "auto": {
   "mamba_runs_found": [],

@@ -4,11 +4,11 @@
 
 **Purpose.** In clinical pipelines, a nodule detector selects the regions that a malignancy model later scores. A missed nodule is never scored. We tested whether eight successive versions of lightweight YOLO detectors miss the same lung nodules, and whether subsolid nodules are over-represented among these shared misses.
 
-**Methods.** We followed a written protocol. YOLOv5n to YOLO26n were trained with one fixed recipe on 2.5D slices from {{tr_scans}} LIDC-IDRI scans. Whole-volume detections were linked into 3D candidates and scored with the LUNA16 hit rule at one false positive per scan, set on validation scans. Test sets were {{te_scans}} held-out LIDC-IDRI scans ({{te_ref}} nodules) and {{nl_series}} National Lung Screening Trial (NLST) scans ({{nl_ref}} nodules). Nodules missed by at least six versions formed the core miss set. The primary endpoint was the odds ratio (OR) of subsolid versus solid type among core misses, adjusted for log diameter. Secondary endpoints included sensitivity by type, the competition performance metric (CPM) and the effect of centre errors on a malignancy classifier.
+**Methods.** YOLOv5n to YOLO26n were trained with one fixed recipe on 2.5D slices from {{tr_scans}} LIDC-IDRI scans. Whole-volume detections were linked into 3D candidates and scored with the LUNA16 hit rule at one false positive per scan, set on validation scans. Test sets were {{te_scans}} held-out LIDC-IDRI scans ({{te_ref}} nodules) and {{nl_series}} National Lung Screening Trial (NLST) scans ({{nl_ref}} nodules). Nodules missed by at least six versions formed the core miss set. The primary endpoint was the odds ratio (OR) of subsolid versus solid type among core misses, adjusted for log diameter. Secondary endpoints included sensitivity by type, the competition performance metric (CPM) and the effect of centre errors on a malignancy classifier.
 
-**Results.** The mean pairwise Jaccard index of miss sets was {{pj_mean_te}} on LIDC-IDRI and {{pj_mean_nl}} on NLST. Core misses were {{core_te}} and {{core_nl}} nodules. The adjusted OR was {{or_te}} (95% CI {{orci_te}}) and {{or_nl}} ({{orci_nl}}), so the primary hypothesis was {{primary_verdict}}. Subsolid and solid sensitivity differed after Holm correction in {{n_sig_te}} of eight versions on LIDC-IDRI. CPM ranged from {{cpm_min_te}} to {{cpm_max_te}} on LIDC-IDRI and from {{cpm_min_nl}} to {{cpm_max_nl}} on NLST. The classifier's area under the curve (AUC) was {{off_auc0}} at the annotated centre and {{off_auc8}} with 8-mm offsets (mean over directions).
+**Results.** The mean pairwise Jaccard index of miss sets was {{pj_mean_te}} on LIDC-IDRI and {{pj_mean_nl}} on NLST. Core misses were {{core_te}} and {{core_nl}} nodules. The adjusted OR was {{or_te}} (95% CI {{orci_te}}) and {{or_nl}} ({{orci_nl}}), so the primary hypothesis was {{primary_verdict}}. Sensitivity by type differed after Holm correction in {{n_sig_te}} of eight versions. CPM ranged from {{cpm_min_te}} to {{cpm_max_te}} on LIDC-IDRI and from {{cpm_min_nl}} to {{cpm_max_nl}} on NLST; an ensemble of all versions added {{ens_d_te}} and {{ens_d_nl}}. The classifier's area under the curve (AUC) was {{off_auc0}} at the annotated centre and {{off_auc8}} with 8-mm offsets (mean over directions).
 
-**Conclusion.** The prespecified hypothesis on subsolid shared misses was {{primary_verdict}}. Detector-plus-classifier pipelines should report detection by nodule type and test the classifier on detector centres.
+**Conclusion.** The prespecified hypothesis on subsolid shared misses was {{primary_verdict}}. YOLO versions shared many misses, but not all, so ensembles help only in part. Detector-plus-classifier pipelines should report detection by nodule type and test the classifier on detector centres.
 
 **Keywords:** Lung nodule detection; Object detection; Computed tomography; Subsolid nodules; Error analysis; Computer-aided detection
 
@@ -76,7 +76,7 @@ CIs for sensitivity differences and CPM came from 10,000 participant-level boots
 
 ### Protocol deviations
 
-While checking the first evaluation, we saw an implausible sensitivity plateau. Several large nodules had no candidate, although slice-level inference detected them. A coding error discarded a 3D track when the next box appeared more than one slice later. We fixed the error, added a unit test and saved all raw 2D boxes. The candidate files made with the faulty code were set aside, and inference was rerun for all versions. No endpoint, threshold rule, hit rule or model was changed (Amendment 2).
+While checking the first evaluation, we saw an implausible sensitivity plateau. Several large nodules had no candidate, although slice-level inference detected them. A coding error discarded a 3D track when the next box appeared more than one slice later. We fixed the error, added a unit test and saved all raw 2D boxes. The candidate files made with the faulty code were set aside, and inference was rerun for all versions. No endpoint, threshold rule, hit rule or model was changed (Amendment 2). Inference time per scan, a descriptive endpoint, was not reported because no timing run under controlled conditions was made; the timings from the shared, low-priority CPU runs were not comparable between versions.
 
 ### Use of large language models
 
@@ -96,20 +96,19 @@ The mean pairwise Jaccard index of miss sets was {{pj_mean_te}} (range {{pj_min_
 
 At the operating point, sensitivity ranged from {{sens_min_te}} to {{sens_max_te}} on LIDC-IDRI with {{fp_min_te}}–{{fp_max_te}} false positives per scan (Table 2; Fig. 3). On NLST it ranged from {{sens_min_nl}} to {{sens_max_nl}}. The subsolid-minus-solid difference had a Holm-adjusted P below 0.05 in {{n_sig_te}} of eight versions on LIDC-IDRI and {{n_sig_nl}} on NLST (Table 3). Within the 6–<10 mm bin, mean sensitivity over versions was {{szb_sub_te}} for subsolid and {{szb_sol_te}} for solid nodules (Fig. 5).
 
-CPM ranged from {{cpm_min_te}} to {{cpm_max_te}} on LIDC-IDRI. The Spearman correlation of per-nodule scores between versions ranged from {{sp_min_te}} to {{sp_max_te}}. The ensemble CPM was {{ens_cpm_te}}, a difference of {{ens_d_te}} (95% CI {{ens_dci_te}}) from the best version, {{best_ver}}. Models had {{par_min}}–{{par_max}} million parameters and {{gf_min}}–{{gf_max}} GFLOPs, and inference took {{time_min}}–{{time_max}} s per scan.
+CPM ranged from {{cpm_min_te}} to {{cpm_max_te}} on LIDC-IDRI. The Spearman correlation of per-nodule scores between versions ranged from {{sp_min_te}} to {{sp_max_te}}. The ensemble CPM was {{ens_cpm_te}}, a difference of {{ens_d_te}} (95% CI {{ens_dci_te}}) from the best version, {{best_ver}}. On NLST, the ensemble CPM was {{ens_cpm_nl}}, a difference of {{ens_d_nl}} (95% CI {{ens_dci_nl}}). Models had {{par_min}}–{{par_max}} million parameters and {{gf_min}}–{{gf_max}} GFLOPs.
 
 End to end, the best version missed {{e2e_miss_best}} of cancers at the operating point and the ensemble {{e2e_miss_ens}}. On detected lesions, the classifier AUC was {{e2e_auc_a}} at annotated centres and {{e2e_auc_b}} at detector centres (ΔAUC {{e2e_d}}; 95% CI {{e2e_dci}}).
 
 The offset analysis used {{off_n}} LUNA25 nodule annotations ({{off_mal}} malignant). Averaged over directions, the AUC changed by {{off_d2}}, {{off_d4}}, {{off_d6}} and {{off_d8}} at 2, 4, 6 and 8 mm (Fig. 6); the 95% CI at 8 mm was {{off_dci8}}. At 8 mm, the worst direction gave an AUC of {{off_w8}}. In subsolid nodules ({{off_n_sub}}, {{off_mal_sub}} malignant), the mean change at 8 mm was {{off_sub_d8}}, versus {{off_sol_d8}} in solid nodules.
 
-In the seed sensitivity analysis, {{seed_nver}} versions had three seeds. Seed-merged candidates gave an adjusted OR of {{seed_or_te}} on LIDC-IDRI.
+The seed sensitivity analysis (seeds 1 and 2) is reported in Online Resource 1.
 
 ## Discussion
 
 We asked whether eight YOLO versions trained with one recipe fail on the same nodules. Their miss sets overlapped with a mean Jaccard index of {{pj_mean_te}} on LIDC-IDRI. The prespecified hypothesis that subsolid nodules are over-represented among shared misses was {{primary_verdict}}.
 
-<!-- AUTHOR NOTE: finalize the next paragraph after analysis_primary.json exists; keep both readings until then. -->
-Shared misses matter for system design. If versions miss the same nodules, a newer version or an ensemble cannot recover them [@kuncheva; @setio]. Those nodules then need another input, such as a dedicated subsolid detector [@jacobs14] or a second reader. If misses differ between versions, combining them is a cheap fix. Our ensemble result ({{ens_d_te}} in CPM) indicates which case applies to lightweight YOLO detectors.
+Shared misses matter for system design. If versions miss the same nodules, a newer version or an ensemble cannot recover them [@kuncheva; @setio]. Our results show both patterns. The miss sets overlapped strongly, and {{miss8_te}} LIDC-IDRI nodules were missed by all eight versions. These nodules need another input, such as a dedicated subsolid detector [@jacobs14] or a second reader. Yet the misses were not identical. The ensemble of all versions raised CPM by {{ens_d_te}} on LIDC-IDRI and {{ens_d_nl}} on NLST over the best single version, and it missed fewer cancers end to end ({{e2e_miss_ens}} versus {{e2e_miss_best}}). Combining versions is therefore a cheap partial fix, but not a full one.
 
 Earlier YOLO comparisons ranked versions by slice-level mean average precision [@aruk; @resendiz; @huang]. Our CPM values were obtained on whole volumes with the LUNA16 hit rule, as in a recent 2.5D study on LUNA16 [@chou], but the data sets differ. Version ranking was not a hypothesis here, and Table 2 should not be read as one. Type-stratified detection has been reported for commercial systems, where ground-glass nodules were missed more often [@paramasamy]. Our type contrasts extend that question to open YOLO detectors.
 
@@ -194,7 +193,7 @@ OR from Eq. (5), adjusted for log diameter, participant-clustered standard error
 
 **Fig. 1** Study pipeline. Eight YOLO versions were trained on 2.5D slices with one recipe. Whole-volume 2D boxes were linked into 3D candidates (Algorithm 1) and scored with the LUNA16 hit rule at an operating point set on validation scans. Miss sets fed the overlap analysis; detector centres fed the malignancy classifier
 
-**Fig. 2** Example axial 2.5D inputs from the LIDC-IDRI test set (lung window). (a) Solid nodule detected by all versions. (b, c) Part-solid and nonsolid nodules in the core miss set. (d) A false positive. Circles mark reference nodules; squares mark detector candidates. Scale bar, 10 mm. LIDC-IDRI images, CC BY 3.0
+**Fig. 2** Example axial 2.5D inputs from the LIDC-IDRI test set (lung window). (a) Solid nodule detected by all versions. (b, c) Part-solid and nonsolid nodules in the core miss set. (d) A false positive of the version with the best validation CPM. Dashed circles mark reference nodules; squares mark detector candidates. Scale bar, 10 mm. LIDC-IDRI images, CC BY 3.0
 
 **Fig. 3** Free-response receiver operating characteristic curves of the eight versions on (a) the LIDC-IDRI test set and (b) NLST-501. Each version has its own marker. The dotted line marks one false positive per scan
 
@@ -202,7 +201,7 @@ OR from Eq. (5), adjusted for log diameter, participant-clustered standard error
 
 **Fig. 5** Sensitivity at the operating point by nodule type and size bin, on the LIDC-IDRI test set. Bars show the mean over versions; points show single versions. Numbers above bars give the nodule count
 
-**Fig. 6** Area under the curve of the malignancy classifier on LUNA25 nodules when the crop centre was shifted by 0–8 mm: mean over 26 directions and worst direction, for all, solid and subsolid nodules. The dashed line marks the −0.02 practical margin
+**Fig. 6** Area under the curve of the malignancy classifier on LUNA25 nodules when the crop centre was shifted by 0–8 mm: mean over 26 directions and worst direction, for all, solid and subsolid nodules. The dotted line marks a loss of 0.02 from the AUC at the annotated centre (all nodules)
 
 <!--REFERENCES-->
 

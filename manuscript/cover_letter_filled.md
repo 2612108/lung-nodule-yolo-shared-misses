@@ -8,7 +8,7 @@ In clinical pipelines, a nodule detector chooses the regions that a malignancy m
 
 The study is an audit, not a new architecture. We report a coding error in 3D linking that we found and fixed before the primary analysis. The paper fits the journal's interest in the validation of computer-assisted radiology tools. It builds on recent work in the journal on nodule detection, LIDC-IDRI annotations and model ensembles in CT.
 
-The manuscript has 4,604 words in total. It is not under consideration elsewhere and has not been published. All data are public. Both authors approved the submission. We declare no competing interests and no funding.
+The manuscript has 4,740 words in total. It is not under consideration elsewhere and has not been published. All data are public. Both authors approved the submission. We declare no competing interests and no funding.
 
 Sincerely,
 

@@ -92,6 +92,8 @@ for v in VERS:
     V[f"{k}_cpmci_te"] = ci2(S2["cpm_ci"][v]["lidc_test"]) if S2 else None
     V[f"{k}_par"] = f"{DS[v]['params'] / 1e6:.1f}" if DS else None
 en = S2["ensemble"]["lidc_test"] if S2 else None
+enl = S2["ensemble"]["nlst501"] if S2 else None
+V.update(ens_cpm_nl=f3(enl["cpm"]) if enl else None, ens_d_nl=s3(enl["diff_vs_best"]) if enl else None, ens_dci_nl=ci3s(enl["ci"]) if enl else None)
 V.update(ens_cpm_te=f3(en["cpm"]) if en else None, ens_d_te=s3(en["diff_vs_best"]) if en else None, ens_dci_te=ci3s(en["ci"]) if en else None,
          best_ver=NAME[en["best"]] if en else None)
 V.update(par_min=f"{min(DS[v]['params'] for v in VERS) / 1e6:.1f}" if DS else None, par_max=f"{max(DS[v]['params'] for v in VERS) / 1e6:.1f}" if DS else None,

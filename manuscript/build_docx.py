@@ -96,7 +96,7 @@ def blocks(lines):
             rows = []
             while i < len(lines) and lines[i].startswith("|"): rows.append(lines[i]); i += 1
             notes = []
-            while i + 1 < len(lines) and not lines[i].strip() and lines[i + 1].strip() and not lines[i + 1].startswith(("#", "|", "**Table", "**Algorithm", "**Figure", "**Fig", "---")):
+            while i + 1 < len(lines) and not lines[i].strip() and lines[i + 1].strip() and not lines[i + 1].startswith(("![", "#", "|", "**Table", "**Algorithm", "**Figure", "**Fig", "---")):
                 notes.append(lines[i + 1]); i += 2
             yield "table", (rows, notes); continue
         yield "line", l; i += 1

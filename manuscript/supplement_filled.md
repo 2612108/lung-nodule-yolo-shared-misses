@@ -1,0 +1,75 @@
+# Online Resource 1
+
+Do Lightweight Detectors Miss the Same Lung Nodules? A Prespecified Audit of Eight YOLO Versions on Chest Computed Tomography
+
+**Table S1** Subsolid-minus-solid sensitivity at the operating point, per version (participant bootstrap 95% CI; Holm adjustment over eight versions).
+
+| Version | Test set | Subsolid | Solid | Difference (95% CI) | P | Holm P |
+|---|---|---|---|---|---|---|
+| YOLOv5n | LIDC-IDRI test | 0.72 | 0.87 | −0.15 (−0.34 to 0.05) | 0.15 | 0.79 |
+| YOLOv6n | LIDC-IDRI test | 0.67 | 0.79 | −0.12 (−0.30 to 0.07) | 0.24 | 0.93 |
+| YOLOv8n | LIDC-IDRI test | 0.72 | 0.86 | −0.13 (−0.29 to 0.02) | 0.10 | 0.79 |
+| YOLOv9t | LIDC-IDRI test | 0.75 | 0.85 | −0.10 (−0.24 to 0.06) | 0.23 | 0.93 |
+| YOLOv10n | LIDC-IDRI test | 0.75 | 0.82 | −0.07 (−0.25 to 0.12) | 0.53 | 0.93 |
+| YOLO11n | LIDC-IDRI test | 0.72 | 0.87 | −0.14 (−0.31 to 0.03) | 0.099 | 0.79 |
+| YOLO12n | LIDC-IDRI test | 0.69 | 0.84 | −0.15 (−0.32 to 0.03) | 0.12 | 0.79 |
+| YOLO26n | LIDC-IDRI test | 0.72 | 0.82 | −0.09 (−0.26 to 0.08) | 0.30 | 0.93 |
+| YOLOv5n | NLST | 0.67 | 0.79 | −0.12 (−0.31 to 0.06) | 0.21 | 1.00 |
+| YOLOv6n | NLST | 0.61 | 0.70 | −0.09 (−0.27 to 0.10) | 0.39 | 1.00 |
+| YOLOv8n | NLST | 0.67 | 0.77 | −0.11 (−0.30 to 0.08) | 0.29 | 1.00 |
+| YOLOv9t | NLST | 0.75 | 0.77 | −0.02 (−0.20 to 0.15) | 0.87 | 1.00 |
+| YOLOv10n | NLST | 0.69 | 0.75 | −0.06 (−0.26 to 0.13) | 0.58 | 1.00 |
+| YOLO11n | NLST | 0.81 | 0.79 | 0.02 (−0.17 to 0.19) | 0.77 | 1.00 |
+| YOLO12n | NLST | 0.69 | 0.79 | −0.09 (−0.27 to 0.09) | 0.35 | 1.00 |
+| YOLO26n | NLST | 0.61 | 0.76 | −0.15 (−0.33 to 0.04) | 0.12 | 0.99 |
+
+NLST: only nodules of known type (36 subsolid, 219 solid).
+
+**Table S2** Sensitivity at 1/8 to 8 false positives per scan (FROC points), competition performance metric (CPM) with 95% CI, and model size.
+
+| Version | Test set | 1/8 | 1/4 | 1/2 | 1 | 2 | 4 | 8 | CPM (95% CI) |
+|---|---|---|---|---|---|---|---|---|---|
+| YOLOv5n | LIDC-IDRI test | 0.50 | 0.62 | 0.75 | 0.86 | 0.89 | 0.94 | 0.96 | 0.788 (0.740–0.832) |
+| YOLOv6n | LIDC-IDRI test | 0.27 | 0.44 | 0.62 | 0.77 | 0.86 | 0.93 | 0.96 | 0.693 (0.646–0.751) |
+| YOLOv8n | LIDC-IDRI test | 0.44 | 0.64 | 0.75 | 0.84 | 0.88 | 0.92 | 0.95 | 0.773 (0.711–0.815) |
+| YOLOv9t | LIDC-IDRI test | 0.46 | 0.65 | 0.76 | 0.84 | 0.89 | 0.95 | 0.96 | 0.787 (0.740–0.835) |
+| YOLOv10n | LIDC-IDRI test | 0.45 | 0.62 | 0.73 | 0.81 | 0.87 | 0.94 | 0.95 | 0.766 (0.705–0.817) |
+| YOLO11n | LIDC-IDRI test | 0.46 | 0.65 | 0.73 | 0.83 | 0.89 | 0.92 | 0.94 | 0.773 (0.725–0.828) |
+| YOLO12n | LIDC-IDRI test | 0.47 | 0.63 | 0.73 | 0.79 | 0.88 | 0.93 | 0.97 | 0.773 (0.723–0.819) |
+| YOLO26n | LIDC-IDRI test | 0.43 | 0.65 | 0.73 | 0.80 | 0.86 | 0.93 | 0.95 | 0.766 (0.706–0.812) |
+| YOLOv5n | NLST | 0.18 | 0.28 | 0.38 | 0.50 | 0.60 | 0.69 | 0.76 | 0.486 (0.449–0.524) |
+| YOLOv6n | NLST | 0.12 | 0.17 | 0.29 | 0.44 | 0.56 | 0.67 | 0.75 | 0.428 (0.405–0.456) |
+| YOLOv8n | NLST | 0.23 | 0.29 | 0.39 | 0.48 | 0.59 | 0.67 | 0.74 | 0.484 (0.449–0.515) |
+| YOLOv9t | NLST | 0.18 | 0.30 | 0.39 | 0.50 | 0.59 | 0.68 | 0.76 | 0.485 (0.454–0.519) |
+| YOLOv10n | NLST | 0.15 | 0.22 | 0.35 | 0.47 | 0.58 | 0.67 | 0.72 | 0.451 (0.411–0.487) |
+| YOLO11n | NLST | 0.16 | 0.26 | 0.40 | 0.50 | 0.59 | 0.68 | 0.74 | 0.475 (0.434–0.518) |
+| YOLO12n | NLST | 0.18 | 0.27 | 0.38 | 0.50 | 0.60 | 0.68 | 0.74 | 0.477 (0.434–0.517) |
+| YOLO26n | NLST | 0.20 | 0.28 | 0.38 | 0.46 | 0.56 | 0.64 | 0.71 | 0.461 (0.433–0.490) |
+
+| Version | Parameters (millions) | GFLOPs (512 px) | Validation CPM |
+|---|---|---|---|
+| YOLOv5n | 2.51 | 4.6 | 0.834 |
+| YOLOv6n | 4.24 | 7.5 | 0.771 |
+| YOLOv8n | 3.01 | 5.2 | 0.860 |
+| YOLOv9t | 2.01 | 5.0 | 0.856 |
+| YOLOv10n | 2.71 | 5.4 | 0.836 |
+| YOLO11n | 2.59 | 4.2 | 0.862 |
+| YOLO12n | 2.57 | 4.5 | 0.839 |
+| YOLO26n | 2.50 | 3.7 | 0.832 |
+
+The ensemble and the best single version were compared with the same bootstrap resamples (2,000 participant resamples). The best single version was chosen on validation CPM.
+
+![Fig S1](figures/ESM_Fig_S1.png)
+
+**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean 0.79). Grey scale; values printed in cells.
+
+## Seed sensitivity analysis
+
+Seeds 1 and 2 were still training when this file was made; results will be added when all runs are complete.
+
+## Protocol amendments
+
+**Amendment 1 (11 December 2026; written after two epochs of the first run, before any test or detection result).** Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, and the primary and all secondary analyses use seed 0. Seeds 1 and 2 are trained afterwards and are used only for the seed sensitivity analysis, with the seed-merging rule of the protocol. The training recipe did not change. Data-loader workers were set to 4 (input/output only). The first run was interrupted after 30 epochs by a machine shutdown and was resumed from its last checkpoint with identical settings. Before the offset analysis was run, we specified its classifier (a 3D CNN trained on LUNA25 only, scored out of fold), the offsets (2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighbourhood) and 2,000 participant bootstrap resamples.
+
+**Amendment 2 (10 December 2026; pipeline error).** In the first evaluation (YOLOv8n, seed 0), sensitivity stayed below 0.5 even at 8 false positives per scan, and 18% of nodules of 20 mm or more had no candidate, although slice-level inference detected them. A coding error in the 3D linking step discarded a track when the next slice with any box came more than one slice later. The error was fixed and unit-tested, and raw 2D boxes are now saved so that linking can be audited. All candidate files made with the faulty code were set aside, and inference was rerun for every version. No endpoint, threshold rule, hit rule, analysis or model changed. The faulty YOLOv8n test numbers were seen before the fix; no decision depended on them.
+
