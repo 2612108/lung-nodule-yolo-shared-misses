@@ -4,7 +4,7 @@
   "params": 2508659,
   "gflops": 4.59,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 7.8
  },
  "v6n": {
   "config": "yolov6n.yaml",
@@ -18,7 +18,7 @@
   "params": 3011043,
   "gflops": 5.24,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 22.4
  },
  "v9t": {
   "config": "yolov9t.yaml",
@@ -32,28 +32,28 @@
   "params": 2707430,
   "gflops": 5.4,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 9.6
  },
  "11n": {
   "config": "yolo11n.yaml",
   "params": 2590035,
   "gflops": 4.15,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 8.8
  },
  "12n": {
   "config": "yolo12n.yaml",
   "params": 2568243,
   "gflops": 4.55,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 11.4
  },
  "26n": {
   "config": "yolo26n.yaml",
   "params": 2504190,
   "gflops": 3.74,
   "sec_per_scan": null,
-  "cpu_sec_per_scan_e2e": null
+  "cpu_sec_per_scan_e2e": 21.3
  },
  "notes": [
   "GFLOPs at 512x512 input (ultralytics get_flops, thop).",
