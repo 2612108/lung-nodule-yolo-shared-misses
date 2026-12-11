@@ -61,7 +61,7 @@ The ensemble and the best single version were compared with the same bootstrap r
 
 ![Fig S1](figures/ESM_Fig_S1.png)
 
-**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean 0.79). Grey scale; values printed in cells.
+**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean 0.79). Values printed in cells.
 
 ## Seed sensitivity analysis
 
@@ -69,7 +69,7 @@ Seeds 1 and 2 were still training when this file was made; results will be added
 
 ## Protocol amendments
 
-**Amendment 1 (11 December 2026; written after two epochs of the first run, before any test or detection result).** Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, and the primary and all secondary analyses use seed 0. Seeds 1 and 2 are trained afterwards and are used only for the seed sensitivity analysis, with the seed-merging rule of the protocol. The training recipe did not change. Data-loader workers were set to 4 (input/output only). The first run was interrupted after 30 epochs by a machine shutdown and was resumed from its last checkpoint with identical settings. Before the offset analysis was run, we specified its classifier (a 3D CNN trained on LUNA25 only, scored out of fold), the offsets (2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighbourhood) and 2,000 participant bootstrap resamples.
+**Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, and the primary and all secondary analyses use seed 0. Seeds 1 and 2 are trained afterwards and are used only for the seed sensitivity analysis, with the seed-merging rule of the protocol. The training recipe did not change. Data-loader workers were set to 4 (input/output only). The first run was interrupted after 30 epochs by a machine shutdown and was resumed from its last checkpoint with identical settings. Before the offset analysis was run, we specified its classifier (a 3D CNN trained on LUNA25 only, scored out of fold), the offsets (2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighborhood) and 2,000 participant bootstrap resamples.
 
 **Amendment 2 (10 December 2026; pipeline error).** In the first evaluation (YOLOv8n, seed 0), sensitivity stayed below 0.5 even at 8 false positives per scan, and 18% of nodules of 20 mm or more had no candidate, although slice-level inference detected them. A coding error in the 3D linking step discarded a track when the next slice with any box came more than one slice later. The error was fixed and unit-tested, and raw 2D boxes are now saved so that linking can be audited. All candidate files made with the faulty code were set aside, and inference was rerun for every version. No endpoint, threshold rule, hit rule, analysis or model changed. The faulty YOLOv8n test numbers were seen before the fix; no decision depended on them.
 

@@ -36,27 +36,27 @@ Jn = A["nlst501"]["jaccard"]; Mx = np.full((8, 8), np.nan)
 for i, a in enumerate(VERS):
     for j, b in enumerate(VERS):
         if i != j: Mx[i, j] = Jn.get(f"{a}|{b}", Jn.get(f"{b}|{a}"))
-fig, ax = plt.subplots(figsize=(4.2, 3.6)); im = ax.imshow(np.ma.masked_invalid(Mx), cmap="Greys", vmin=0, vmax=1)
+fig, ax = plt.subplots(figsize=(4.2, 3.6)); im = ax.imshow(np.ma.masked_invalid(Mx), cmap="Blues", vmin=0, vmax=1)
 for i in range(8):
     for j in range(8):
-        if i != j: ax.text(j, i, f"{Mx[i, j]:.2f}", ha="center", va="center", fontsize=6, color="white" if Mx[i, j] > 0.55 else "black")
+        if i != j: ax.text(j, i, f"{Mx[i, j]:.2f}", ha="center", va="center", fontsize=6, color="white" if Mx[i, j] > 0.6 else "black")
 ax.set_xticks(range(8)); ax.set_yticks(range(8)); ax.set_xticklabels([NAME[v] for v in VERS], rotation=60, ha="right", fontsize=6); ax.set_yticklabels([NAME[v] for v in VERS], fontsize=6)
 plt.colorbar(im, ax=ax, fraction=0.046); fig.savefig(f"{M}/figures/ESM_Fig_S1.png", dpi=300, bbox_inches="tight"); plt.close(fig)
 L += ["![Fig S1](figures/ESM_Fig_S1.png)", "",
-      f"**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean {A['nlst501']['jaccard_mean']:.2f}). Grey scale; values printed in cells.", ""]
+      f"**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean {A['nlst501']['jaccard_mean']:.2f}). Values printed in cells.", ""]
 SD = J("seeds") if os.path.exists(f"{R}/seeds.json") else None
 L += ["## Seed sensitivity analysis", ""]
 L += [f"Versions with three seeds: {SD['n_versions_3seeds']}. Seed-merged adjusted OR on LIDC-IDRI: {f2(SD['or_lidc_merged'])} "
       f"(95% CI {f2(SD['or_lidc_merged_ci'][0])}–{f2(SD['or_lidc_merged_ci'][1])})." if SD else
       "Seeds 1 and 2 were still training when this file was made; results will be added when all runs are complete.", ""]
 L += ["## Protocol amendments", "",
-      "**Amendment 1 (11 December 2026; written after two epochs of the first run, before any test or detection result).** "
+      "**Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** "
       "Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, "
       "and the primary and all secondary analyses use seed 0. Seeds 1 and 2 are trained afterwards and are used only for the seed sensitivity "
       "analysis, with the seed-merging rule of the protocol. The training recipe did not change. Data-loader workers were set to 4 (input/output only). "
       "The first run was interrupted after 30 epochs by a machine shutdown and was resumed from its last checkpoint with identical settings. "
       "Before the offset analysis was run, we specified its classifier (a 3D CNN trained on LUNA25 only, scored out of fold), the offsets "
-      "(2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighbourhood) and 2,000 participant bootstrap resamples.", "",
+      "(2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighborhood) and 2,000 participant bootstrap resamples.", "",
       "**Amendment 2 (10 December 2026; pipeline error).** In the first evaluation (YOLOv8n, seed 0), sensitivity stayed below 0.5 even at 8 false "
       "positives per scan, and 18% of nodules of 20 mm or more had no candidate, although slice-level inference detected them. A coding error in the "
       "3D linking step discarded a track when the next slice with any box came more than one slice later. The error was fixed and unit-tested, and raw "

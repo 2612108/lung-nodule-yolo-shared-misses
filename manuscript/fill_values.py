@@ -118,6 +118,16 @@ V["off_dm8"] = s3(br["8"]["auc_of_mean_score"] - br["0"]["auc_of_mean_score"]); 
 for t, k in (("solid", "sol"), ("subsolid", "sub")):
     s = OF["strata"][t]; V.update({f"off_n_{k}": s["n"], f"off_mal_{k}": s["malignant"], f"off_{k}_d8": s3(s["by_radius"]["8"]["dauc_mean_dir"])})
 
+# post hoc analyses (results/posthoc_overlap.json, src/posthoc_overlap.py)
+PH = J("posthoc_overlap")
+OFS = OF["strata"]; V["off_n_unk"] = OFS["all"]["n"] - OFS["solid"]["n"] - OFS["subsolid"]["n"]
+if PH:
+    for s_, k in (("lidc_test", "te"), ("nlst501", "nl")):
+        r = PH[s_]; pdo = r["pooled_detection_or_subsolid"]; cr = r["core_rule_sensitivity"]; fp = list(r["fp_per_scan_at_op"].values())
+        V.update({f"kap_{k}": f2(r["kappa_mean"]), f"kapr_{k}": ci2(r["kappa_range"]), f"jind_{k}": f2(r["jaccard_indep_mean"]),
+                  f"pool_{k}": f2(pdo["OR"]), f"poolci_{k}": ci2(pdo["ci"]), f"poolp_{k}": P(pdo["p"]),
+                  f"c5_{k}": f2(cr[">=5 of 8"]["OR"]), f"c7_{k}": f2(cr[">=7 of 8"]["OR"])})
+        if k == "nl": V.update(fp_min_nl=f2(min(fp)), fp_max_nl=f2(max(fp)))
 V["word_total"] = None
 cited = []
 def cite(m):

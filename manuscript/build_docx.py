@@ -141,6 +141,7 @@ def manuscript(blinded):
             heading(d, l[3:], 1 if (l[3:] in TOP or re.match(r"^\d+ ", l[3:])) else 2); continue
         if l.startswith("### "): heading(d, l[4:], 3); continue
         if l.strip() == "@EQ": eq_i += 1; eq_paragraph(d, EQS[eq_i - 1], str(eq_i), width_cm=16.0); continue
+        if blinded and l.startswith("**Author contributions.**"): l = "**Author contributions.** Withheld for double-blind review; given on the title page."
         para(d, l)
         if in_body: place(d, l)
     missing = [k for k in list(tab) + [f"F{f}" for f in fig] if k not in done]

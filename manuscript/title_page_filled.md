@@ -14,7 +14,11 @@ Quang-Tuyen Lai^1^ (ORCID: 0009-0003-9898-9696; 2612108@student.hcmute.edu.vn), 
 
 ## Word count
 
-Total 4,740 words, including title, authors' details, abstract, main text, declarations, tables, algorithm, figure captions and references (journal range 3,000–5,000). Figures: 6. Tables: 3. Algorithm: 1.
+Total 5,003 words, including title, authors' details, abstract, main text, declarations, tables, algorithm, figure captions and references (journal range 3,000–5,000). Figures: 6. Tables: 3. Algorithm: 1.
+
+## Author contributions
+
+Both authors designed the study. Quang-Tuyen Lai prepared the data, trained the models, ran the analyses and wrote the first draft. Thanh-Nghia Nguyen supervised the study and revised the manuscript.
 
 ## Acknowledgments
 
