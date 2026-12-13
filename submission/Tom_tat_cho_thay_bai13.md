@@ -25,7 +25,7 @@
 **Ý nghĩa:** Thay bằng YOLO mới hơn không cứu được các nốt bị bỏ sót chung. Hệ thống phát hiện + phân loại nên báo cáo độ nhạy theo loại nốt.
 
 **Tình trạng:**
-- Bài có 4.998 từ và 6 tài liệu của chính IJCARS; mọi DOI đã được kiểm tra.
+- Bài có 4.999 từ và 6 tài liệu của chính IJCARS; mọi DOI đã được kiểm tra.
 - Đã qua 3 vòng phản biện thử độc lập; vòng 3 kiểm lại toàn bộ số liệu và không thấy sai lệch. Các điểm sửa được bằng phân tích và lời văn đã được sửa.
 - Mã nguồn và đề cương đã công khai trên GitHub.
 - Hạn chế chính được nêu rõ trong bài: chưa so với bộ phát hiện ngoài họ YOLO, và độ nhạy trên NLST thấp.

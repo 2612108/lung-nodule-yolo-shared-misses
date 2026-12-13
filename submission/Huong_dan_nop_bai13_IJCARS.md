@@ -2,7 +2,7 @@
 
 Tên bài: Do Lightweight Detectors Miss the Same Lung Nodules? A Prespecified Audit of Eight YOLO Versions on Chest Computed Tomography
 
-Loại bài: Original article. Tổng số từ (gồm tóm tắt, tài liệu tham khảo, chú thích hình, bảng): **4.998 từ** (giới hạn khuyến nghị 3.000–5.000). Tóm tắt có cấu trúc Purpose/Methods/Results/Conclusion, 296 từ (tạp chí ghi "khoảng 200–300"). 6 từ khóa. Hình thức Subscription: không mất phí nếu không chọn Open Choice.
+Loại bài: Original article. Tổng số từ (gồm tóm tắt, tài liệu tham khảo, chú thích hình, bảng): **4.999 từ** (giới hạn khuyến nghị 3.000–5.000). Tóm tắt có cấu trúc Purpose/Methods/Results/Conclusion, 296 từ (tạp chí ghi "khoảng 200–300"). 6 từ khóa. Hình thức Subscription: không mất phí nếu không chọn Open Choice.
 
 ## Các mục tải lên (thư mục Drive của bài 13)
 
@@ -20,7 +20,7 @@ Loại bài: Original article. Tổng số từ (gồm tóm tắt, tài liệu t
 - Tác giả 1: Quang-Tuyen Lai (ORCID 0009-0003-9898-9696). Tác giả liên hệ: Thanh-Nghia Nguyen (nghiant@hcmute.edu.vn, ORCID 0000-0001-7366-2257). Nếu anh bấm nộp, chọn thầy là "Corresponding author".
 - Đơn vị: Faculty of Electrical and Electronics Engineering, Ho Chi Minh City University of Technology and Engineering (HCM-UTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam.
 - Funding: không. Competing interests: không. Ethics: dữ liệu công khai, không cần IRB. Consent: không áp dụng.
-- Total word count: 4,998.
+- Total word count: 4,999.
 - Dùng AI (Claude) đã khai trong mục Methods ("Use of large language models"), đúng quy định Springer.
 - Không nộp song song ở tạp chí khác.
 
