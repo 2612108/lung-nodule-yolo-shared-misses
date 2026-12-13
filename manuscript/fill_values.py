@@ -128,6 +128,13 @@ if PH:
                   f"pool_{k}": f2(pdo["OR"]), f"poolci_{k}": ci2(pdo["ci"]), f"poolp_{k}": P(pdo["p"]),
                   f"c5_{k}": f2(cr[">=5 of 8"]["OR"]), f"c7_{k}": f2(cr[">=7 of 8"]["OR"])})
         if k == "nl": V.update(fp_min_nl=f2(min(fp)), fp_max_nl=f2(max(fp)))
+SO = J("seed_overlap")
+if SO and SD:
+    for s_, k in (("lidc_test", "te"), ("nlst501", "nl")):
+        w = SO[s_]["within_version_between_seed"]; b = SO[s_]["between_version_same_seed"]
+        V.update({f"sw_j_{k}": f2(w["jaccard_mean"]), f"sw_k_{k}": f2(w["kappa_mean"]), f"bv_j_{k}": f2(b["jaccard_mean"]), f"bv_k_{k}": f2(b["kappa_mean"])})
+    mc = [r["cpm_lidc_merged"] for r in SD["per_version"].values()]
+    V.update(sm_min=f3(min(mc)), sm_max=f3(max(mc)), seed_or_nl=f2(SD["or_nlst_merged"]))
 V["word_total"] = None
 cited = []
 def cite(m):

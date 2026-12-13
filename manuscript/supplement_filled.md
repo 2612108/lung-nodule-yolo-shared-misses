@@ -65,7 +65,28 @@ The ensemble and the best single version were compared with the same bootstrap r
 
 ## Seed sensitivity analysis
 
-Seeds 1 and 2 were still training when this file was made; results will be added when all runs are complete.
+**Table S3** CPM on the LIDC-IDRI test set per seed, and after merging the three seeds (protocol fusion rule: 5-mm fusion, mean score; threshold re-set at 1 FP/scan on validation). Last column: mean Jaccard index of miss sets between the three seeds.
+
+| Version | Seed 0 | Seed 1 | Seed 2 | SD | Three seeds merged | Between-seed Jaccard (LIDC-IDRI / NLST) |
+|---|---|---|---|---|---|---|
+| YOLOv5n | 0.788 | 0.791 | 0.784 | 0.003 | 0.823 | 0.55 / 0.81 |
+| YOLOv6n | 0.693 | 0.734 | 0.742 | 0.027 | 0.773 | 0.65 / 0.86 |
+| YOLOv8n | 0.773 | 0.801 | 0.785 | 0.014 | 0.815 | 0.58 / 0.80 |
+| YOLOv9t | 0.787 | 0.782 | 0.782 | 0.003 | 0.819 | 0.62 / 0.83 |
+| YOLOv10n | 0.766 | 0.793 | 0.779 | 0.014 | 0.814 | 0.63 / 0.81 |
+| YOLO11n | 0.773 | 0.776 | 0.783 | 0.005 | 0.819 | 0.63 / 0.81 |
+| YOLO12n | 0.773 | 0.765 | 0.773 | 0.005 | 0.800 | 0.70 / 0.81 |
+| YOLO26n | 0.766 | 0.759 | 0.753 | 0.007 | 0.796 | 0.70 / 0.82 |
+
+Eight-version ensemble (seed 0): CPM 0.823. Seed-merged detections in the primary model: OR 2.87 (95% CI 0.96–8.58) on LIDC-IDRI and 1.34 on NLST.
+
+**Table S4** Post hoc: other core miss rules (adjusted OR of subsolid type, 95% CI).
+
+| Core miss rule | LIDC-IDRI test | NLST |
+|---|---|---|
+| ≥5 of 8 | 2.62 (1.06–6.52) | 1.41 (0.54–3.69) |
+| ≥7 of 8 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
+| without YOLOv6n, ≥6 of 7 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
 
 ## Protocol amendments
 

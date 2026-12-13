@@ -45,10 +45,24 @@ plt.colorbar(im, ax=ax, fraction=0.046); fig.savefig(f"{M}/figures/ESM_Fig_S1.pn
 L += ["![Fig S1](figures/ESM_Fig_S1.png)", "",
       f"**Fig. S1** Pairwise Jaccard index of miss sets on NLST (mean {A['nlst501']['jaccard_mean']:.2f}). Values printed in cells.", ""]
 SD = J("seeds") if os.path.exists(f"{R}/seeds.json") else None
-L += ["## Seed sensitivity analysis", ""]
-L += [f"Versions with three seeds: {SD['n_versions_3seeds']}. Seed-merged adjusted OR on LIDC-IDRI: {f2(SD['or_lidc_merged'])} "
-      f"(95% CI {f2(SD['or_lidc_merged_ci'][0])}–{f2(SD['or_lidc_merged_ci'][1])})." if SD else
-      "Seeds 1 and 2 were still training when this file was made; results will be added when all runs are complete.", ""]
+SO = J("seed_overlap"); PH = J("posthoc_overlap")
+L += ["## Seed sensitivity analysis", "",
+      "**Table S3** CPM on the LIDC-IDRI test set per seed, and after merging the three seeds (protocol fusion rule: 5-mm fusion, mean score; "
+      "threshold re-set at 1 FP/scan on validation). Last column: mean Jaccard index of miss sets between the three seeds.", "",
+      "| Version | Seed 0 | Seed 1 | Seed 2 | SD | Three seeds merged | Between-seed Jaccard (LIDC-IDRI / NLST) |", "|---|---|---|---|---|---|---|"]
+for v in VERS:
+    r = SD["per_version"][v]; c = r["cpm_lidc_by_seed"]
+    L.append(f"| {NAME[v]} | {f3(c['0'])} | {f3(c['1'])} | {f3(c['2'])} | {f3(r['cpm_lidc_sd'])} | {f3(r['cpm_lidc_merged'])} | "
+             f"{f2(SO['lidc_test']['within_version_jaccard_by_version'][v])} / {f2(SO['nlst501']['within_version_jaccard_by_version'][v])} |")
+L += ["", f"Eight-version ensemble (seed 0): CPM {f3(S2['ensemble']['lidc_test']['cpm'])}. "
+      f"Seed-merged detections in the primary model: OR {f2(SD['or_lidc_merged'])} (95% CI {f2(SD['or_lidc_merged_ci'][0])}–{f2(SD['or_lidc_merged_ci'][1])}) on LIDC-IDRI "
+      f"and {f2(SD['or_nlst_merged'])} on NLST.", ""]
+L += ["**Table S4** Post hoc: other core miss rules (adjusted OR of subsolid type, 95% CI).", "",
+      "| Core miss rule | LIDC-IDRI test | NLST |", "|---|---|---|"]
+for k in PH["lidc_test"]["core_rule_sensitivity"]:
+    a_, b_ = PH["lidc_test"]["core_rule_sensitivity"][k], PH["nlst501"]["core_rule_sensitivity"][k]
+    L.append(f"| {k.replace('>=', '≥')} | {f2(a_['OR'])} ({f2(a_['ci'][0])}–{f2(a_['ci'][1])}) | {f2(b_['OR'])} ({f2(b_['ci'][0])}–{f2(b_['ci'][1])}) |")
+L += [""]
 L += ["## Protocol amendments", "",
       "**Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** "
       "Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, "
