@@ -88,6 +88,8 @@ Eight-version ensemble (seed 0): CPM 0.823. Seed-merged detections in the primar
 | ≥7 of 8 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
 | without YOLOv6n, ≥6 of 7 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
 
+On LIDC-IDRI, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical (27 nodules), so their ORs coincide. Seed-merged OR on NLST: 1.34 (95% CI 0.41–4.33).
+
 ## Protocol amendments
 
 **Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, and the primary and all secondary analyses use seed 0. Seeds 1 and 2 are trained afterwards and are used only for the seed sensitivity analysis, with the seed-merging rule of the protocol. The training recipe did not change. Data-loader workers were set to 4 (input/output only). The first run was interrupted after 30 epochs by a machine shutdown and was resumed from its last checkpoint with identical settings. Before the offset analysis was run, we specified its classifier (a 3D CNN trained on LUNA25 only, scored out of fold), the offsets (2, 4, 6 and 8 mm along the 26 directions of the 3×3×3 neighborhood) and 2,000 participant bootstrap resamples.

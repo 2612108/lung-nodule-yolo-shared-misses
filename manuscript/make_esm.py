@@ -63,6 +63,8 @@ for k in PH["lidc_test"]["core_rule_sensitivity"]:
     a_, b_ = PH["lidc_test"]["core_rule_sensitivity"][k], PH["nlst501"]["core_rule_sensitivity"][k]
     L.append(f"| {k.replace('>=', '≥')} | {f2(a_['OR'])} ({f2(a_['ci'][0])}–{f2(a_['ci'][1])}) | {f2(b_['OR'])} ({f2(b_['ci'][0])}–{f2(b_['ci'][1])}) |")
 L += [""]
+L += ["On LIDC-IDRI, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical (27 nodules), so their ORs coincide. "
+      f"Seed-merged OR on NLST: {f2(SD['or_nlst_merged'])} (95% CI {f2(SD['or_nlst_merged_ci'][0])}–{f2(SD['or_nlst_merged_ci'][1])}).", ""]
 L += ["## Protocol amendments", "",
       "**Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** "
       "Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, "

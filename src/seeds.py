@@ -40,7 +40,7 @@ def main():
         for x, k in (("lidc_test", "or_lidc_merged"), ("nlst501", "or_nlst_merged")):
             po = A.run_set(E, VERS, x, core_k=6)["primary_or_subsolid"]
             res[k] = po.get("OR")
-            if x == "lidc_test": res["or_lidc_merged_ci"] = po.get("ci")
+            res[k + "_ci"] = po.get("ci")
     name = "seeds" if len(ready) == len(VERS) else "seeds_partial"
     json.dump(res, open(f"{H}/results/{name}.json", "w"), indent=1); print(name, {k: v for k, v in res.items() if k != "per_version"})
 if __name__ == "__main__":

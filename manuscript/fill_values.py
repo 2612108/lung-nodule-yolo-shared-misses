@@ -134,7 +134,7 @@ if SO and SD:
         w = SO[s_]["within_version_between_seed"]; b = SO[s_]["between_version_same_seed"]
         V.update({f"sw_j_{k}": f2(w["jaccard_mean"]), f"sw_k_{k}": f2(w["kappa_mean"]), f"bv_j_{k}": f2(b["jaccard_mean"]), f"bv_k_{k}": f2(b["kappa_mean"])})
     mc = [r["cpm_lidc_merged"] for r in SD["per_version"].values()]
-    V.update(sm_min=f3(min(mc)), sm_max=f3(max(mc)), seed_or_nl=f2(SD["or_nlst_merged"]))
+    V.update(sm_min=f3(min(mc)), sm_max=f3(max(mc)), seed_or_nl=f"{f2(SD['or_nlst_merged'])} (95% CI {ci2(SD['or_nlst_merged_ci'])})", stg_nl=PH['core_miss_stage']['nlst501']['core_with_candidate_below_threshold'])
 V["word_total"] = None
 cited = []
 def cite(m):

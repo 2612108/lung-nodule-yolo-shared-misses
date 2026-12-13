@@ -441,5 +441,17 @@
    "12n": 0.8821138211382114,
    "26n": 0.8150406504065041
   }
+ },
+ "core_miss_stage": {
+  "lidc_test": {
+   "core": 31,
+   "core_with_candidate_below_threshold": 31,
+   "core_no_candidate_any_version": 0
+  },
+  "nlst501": {
+   "core": 796,
+   "core_with_candidate_below_threshold": 689,
+   "core_no_candidate_any_version": 107
+  }
  }
 }

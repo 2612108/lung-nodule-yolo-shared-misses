@@ -82,7 +82,7 @@ def fig2():
         cy, cx = row - (r0 - half), col - (c0 - half)
         if rad is not None: ax.add_patch(Circle((cx, cy), rad / sp, fill=False, ec="#FFD400", lw=1.0, ls="--"))
         else: ax.add_patch(Rectangle((cx - rpx, cy - rpx), 2 * rpx, 2 * rpx, fill=False, ec="#FF3B30", lw=1.0))
-        L = 10 / sp; ax.plot([2 * half - 4 - L, 2 * half - 4], [2 * half - 4] * 2, color="white", lw=1.5); ax.text(2 * half - 4 - L / 2, 2 * half - 7, "10 mm", color="white", ha="center", fontsize=5.5)
+        L = 10 / sp; ax.plot([2 * half - 4 - L, 2 * half - 4], [2 * half - 4] * 2, color="white", lw=1.5); ax.text(2 * half - 4 - L / 2, 2 * half - 7, "10 mm", color="white", ha="center", fontsize=5.5, bbox=dict(boxstyle="round,pad=0.15", fc="black", ec="none", alpha=0.6))
     save(fig, 2, raster=True)
 
 
