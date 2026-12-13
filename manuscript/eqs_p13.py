@@ -10,7 +10,7 @@ def bold(x): return f'<m:r><m:rPr><m:sty m:val="b"/></m:rPr><m:t>{x}</m:t></m:r>
 
 # (1) box b on slice z joins the track whose last box a is on slice z-1 (distances in mm)
 eq1 = cat(norm(cat(sub(bold("p"), V("b")), T(" − "), sub(bold("p"), V("a")))), T(" ≤ "),
-          func("max", par(cat(func("max", par(cat(S("r", "a"), T(", "), S("r", "b")))), T(", 3 mm")))))
+          func("max", par(cat(S("r", "a"), T(", "), S("r", "b"), T(", 3 mm")))))
 # (2) LUNA16 hit rule
 eq2 = cat(T("hit"), par(cat(bold("c"), T(", "), V("j"))), T(" ⇔ "), norm(cat(bold("c"), T(" − "), sub(bold("x"), V("j")))), T(" ≤ "),
           frac(S("d", "j"), T("2")))

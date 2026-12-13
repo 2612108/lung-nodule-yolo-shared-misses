@@ -20,13 +20,13 @@ J = lambda n: json.load(open(f"{R}/{n}.json"))
 
 
 def save(fig, n, raster=False):
-    fig.savefig(f"{OUTP}/Figure_{n}.png", dpi=300, bbox_inches="tight")
+    fig.savefig(f"{OUTP}/Figure_{n}.png", dpi=300, bbox_inches="tight", pad_inches=0.12)
     if raster:
         from PIL import Image
-        fig.savefig(f"{OUTS}/Fig{n}.png", dpi=600, bbox_inches="tight")
+        fig.savefig(f"{OUTS}/Fig{n}.png", dpi=600, bbox_inches="tight", pad_inches=0.12)
         Image.open(f"{OUTS}/Fig{n}.png").convert("RGB").save(f"{OUTS}/Fig{n}.tif", compression="tiff_lzw", dpi=(600, 600)); os.remove(f"{OUTS}/Fig{n}.png")
     else:
-        fig.savefig(f"{OUTS}/Fig{n}.eps", bbox_inches="tight")
+        fig.savefig(f"{OUTS}/Fig{n}.eps", bbox_inches="tight", pad_inches=0.12)
     plt.close(fig); print("Fig", n)
 
 
@@ -34,7 +34,7 @@ def fig1():
     fig, ax = plt.subplots(figsize=(7.0, 5.2)); ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
     B = {}
     def box(k, x, y, w, h, t, fc="0.93"):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=fc, ec="0.2", lw=0.7)); ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=6.6)
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=fc, ec="0.2", lw=0.7)); ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=6.0)
         B[k] = (x, y, w, h)
     def arr(a, b, sa="b", sb="t"):
         def pt(k, s):
@@ -78,7 +78,7 @@ def fig2():
         half = int(round(25 / sp)); r0, c0 = int(round(row)), int(round(col))
         r0 = int(np.clip(r0, half, vol.shape[0] - half)); c0 = int(np.clip(c0, half, vol.shape[1] - half))
         crop = vol[r0 - half:r0 + half, c0 - half:c0 + half, int(np.clip(zi, 0, vol.shape[2] - 1))]
-        ax.imshow(crop, cmap="gray", vmin=0, vmax=255); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t, fontsize=6.8)
+        ax.imshow(crop, cmap="gray", vmin=0, vmax=255); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(t.split(" ")[0], fontsize=7.5, loc="left")
         cy, cx = row - (r0 - half), col - (c0 - half)
         if rad is not None: ax.add_patch(Circle((cx, cy), rad / sp, fill=False, ec="#FFD400", lw=1.0, ls="--"))
         else: ax.add_patch(Rectangle((cx - rpx, cy - rpx), 2 * rpx, 2 * rpx, fill=False, ec="#FF3B30", lw=1.0))
@@ -93,8 +93,8 @@ def fig3():
             fr = J(f"eval_{v}_s0")[s]["froc"]; x = [float(k) for k in fr]; y = list(fr.values())
             ax.plot(x, y, ls=LS[v], marker=MK[v], color=GR[v], ms=4, lw=0.9, label=f"{NAME[v]} ({J(f'eval_{v}_s0')[s]['cpm']:.3f})")
         ax.set_xscale("log", base=2); ax.set_xticks([0.125, 0.25, 0.5, 1, 2, 4, 8]); ax.set_xticklabels(["1/8", "1/4", "1/2", "1", "2", "4", "8"])
-        ax.axvline(1, color="0.5", ls=":", lw=0.7); ax.set_xlabel("False positives per scan"); ax.set_title(t); ax.set_ylim(0, 1); ax.grid(alpha=0.25, lw=0.4)
-        ax.legend(fontsize=6.4, title="Version (CPM)", title_fontsize=6.6, loc="lower right" if s == "lidc_test" else "upper left", frameon=False)
+        ax.axvline(1, color="0.5", ls=":", lw=0.7); ax.set_xlabel("False positives per scan"); ax.set_title(t.split(" ")[0], loc="left"); ax.set_ylim(0, 1); ax.grid(alpha=0.25, lw=0.4)
+        ax.legend(fontsize=6.2, title="Version (CPM)", title_fontsize=6.4, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
     axs[0].set_ylabel("Sensitivity"); save(fig, 3)
 
 
@@ -108,15 +108,15 @@ def fig4():
     np.fill_diagonal(M, np.nan); ax = axs[0]; im = ax.imshow(np.ma.masked_invalid(M), cmap="Blues", vmin=0, vmax=1)
     for i in range(8):
         for j in range(8):
-            if i != j: ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=5.5, color="white" if M[i, j] > 0.6 else "black")
+            if i != j: ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6.3, color="white" if M[i, j] > 0.6 else "black")
     ax.set_xticks(range(8)); ax.set_yticks(range(8)); ax.set_xticklabels([NAME[v] for v in VERS], rotation=60, ha="right", fontsize=6); ax.set_yticklabels([NAME[v] for v in VERS], fontsize=6)
-    ax.set_title("(a) Jaccard index of miss sets, LIDC-IDRI test"); plt.colorbar(im, ax=ax, fraction=0.046)
+    ax.set_title("(a)", loc="left"); plt.colorbar(im, ax=ax, fraction=0.046)
     ax = axs[1]; k = np.arange(9); bottom = np.zeros(9)
     for t, lab, hatch, fc in [("solid", "Solid", "", "#56B4E9"), ("partsolid", "Part-solid", "////", "#E69F00"), ("nonsolid", "Nonsolid", "....", "#D55E00")]:
         c = np.array([((E.type == t) & (E.n_versions_missed == i)).sum() for i in k]); ax.bar(k, c, bottom=bottom, color=fc, hatch=hatch, ec="0.1", lw=0.5, label=lab); bottom += c
     assert [int(x) for x in bottom] == [A["miss_count_hist"][str(i)] for i in k]
     ax.axvspan(5.5, 8.5, color="#F2F2F2", zorder=0); ax.text(7, bottom.max() * 0.95, "core misses\n(≥ 6 versions)", ha="center", fontsize=6)
-    ax.set_xticks(k); ax.set_xlabel("Number of versions that missed the nodule"); ax.set_ylabel("Nodules"); ax.set_title("(b) Misses per nodule, LIDC-IDRI test")
+    ax.set_xticks(k); ax.set_xlabel("Number of versions that missed the nodule"); ax.set_ylabel("Nodules"); ax.set_title("(b)", loc="left")
     ax.legend(frameon=False, fontsize=6, loc="upper center"); save(fig, 4)
 
 
@@ -144,10 +144,10 @@ def fig6():
     fig, ax = plt.subplots(figsize=(6.2, 3.0))
     for s, m, lab, col in [("all", "o", "All", "#000000"), ("solid", "s", "Solid", "#0072B2"), ("subsolid", "^", "Subsolid", "#D55E00")]:
         B = O["strata"][s]["by_radius"]
-        ax.plot(r, [B[str(x)]["auc_mean_dir"] for x in r], "-", marker=m, color=col, ms=4, lw=0.9, label=f"{lab}, mean of 26 directions (n={O['strata'][s]['n']})")
+        ax.plot(r, [B[str(x)]["auc_mean_dir"] for x in r], "-", marker=m, color=col, ms=4, lw=0.9, label=f"{lab}, mean of 26 directions (n = {O['strata'][s]['n']:,})")
         ax.plot(r, [B[str(x)]["auc_worst_dir"] for x in r], "--", marker=m, color=col, alpha=0.75, ms=4, lw=0.9, mfc="white", label=f"{lab}, worst direction")
     a0 = O["strata"]["all"]["by_radius"]["0"]["auc_mean_dir"]; ax.axhline(a0 - 0.02, color="0.3", ls=":", lw=0.8); ax.text(0.1, a0 - 0.019, "AUC(0) − 0.02, all", fontsize=6)
-    ax.set_xlabel("Center offset (mm)"); ax.set_ylabel("AUC of the malignancy classifier"); ax.set_xticks(r); ax.grid(alpha=0.25, lw=0.4); ax.legend(fontsize=6, frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5))
+    ax.set_xlabel("Center offset (mm)"); ax.set_ylabel("AUC of the malignancy classifier"); ax.set_xticks(r); ax.grid(alpha=0.25, lw=0.4); ax.legend(fontsize=7, frameon=False, loc="center left", bbox_to_anchor=(1.02, 0.5))
     save(fig, 6)
 
 

@@ -12,7 +12,7 @@ Loại bài: Original article. Tổng số từ (gồm tóm tắt, tài liệu t
 | Manuscript (bản ẩn danh, phản biện đọc) | Manuscript_blinded.docx | Không tên tác giả; metadata tác giả đã xóa |
 | Manuscript bản đầy đủ (nếu hệ thống chỉ có một ô manuscript và không ẩn danh) | Manuscript_full.docx | Có Statements and Declarations đầy đủ |
 | Figure 1–6 | figures/Fig1.eps, Fig2.tif, Fig3.eps … Fig6.eps | Hình màu; EPS vector; Hình 2 là TIFF 600 dpi |
-| Electronic Supplementary Material 1 | ESM_1.pdf (bản Word: ESM_1.docx) | Bảng S1–S4, Hình S1, phân tích seed, các amendment |
+| Electronic Supplementary Material 1 | ESM_1.pdf (bản Word: ESM_1.docx) | Bảng S1–S5, Hình S1, phân tích seed, các amendment |
 | Electronic Supplementary Material 2 | ESM_2.zip | Mã, đề cương, nhật ký commit có ngày giờ (đã ẩn danh) |
 | Cover letter | Cover_letter.docx | Thầy Nghĩa ký là tác giả liên hệ; ghi tổng số từ |
 
@@ -29,7 +29,9 @@ Loại bài: Original article. Tổng số từ (gồm tóm tắt, tài liệu t
 - 38 tài liệu tham khảo, cả 37 DOI đã kiểm tra tồn tại (30 qua Crossref, 7 bộ dữ liệu qua DataCite); Holm 1979 không có DOI. **6 bài của chính IJCARS** (tài liệu 13–18). Không có arXiv.
 - Mọi con số điền tự động từ file kết quả (results/*.json), 0 chỗ trống.
 - Tiếng Anh Mỹ; câu ngắn; bản ẩn danh không còn tên/email/đơn vị.
-- Phản biện thử độc lập 2 vòng: vòng 1 Reject → vòng 2 Major revision; đã sửa mọi điểm sửa được bằng phân tích và lời văn (revision/mock_review_20261213_r2.md). Hai điểm còn lại được ghi trong phần hạn chế: chưa so với bộ phát hiện ngoài họ YOLO (anh quyết định không chạy), và độ nhạy trên NLST thấp.
+- Phản biện thử độc lập 3 vòng: vòng 1 Reject → vòng 2 Major revision → vòng 3 Major revision. Vòng 3 kiểm lại toàn bộ số liệu và không tìm thấy sai lệch nào giữa tóm tắt, bài, bảng, hình và phụ lục. Đã sửa mọi điểm sửa được bằng phân tích và lời văn (revision/mock_review_20261213_r3.md).
+- Các điểm còn lại cần thí nghiệm mới, được ghi trong phần hạn chế: chưa so với bộ phát hiện ngoài họ YOLO (anh quyết định không chạy); độ nhạy trên NLST thấp vì nhiều nốt nhỏ không rõ loại.
+- Bố cục: bảng và hình nối tiếp nhau, không còn trang gần trống (16 trang). Hình chỉ ghi ký hiệu (a), (b) trong hình, phần mô tả nằm ở chú thích, đúng hướng dẫn Springer.
 
-## Việc cần làm khi nộp
-- Kho GitHub của bài 13 đang ở chế độ riêng tư. Bài ghi "will be made public on GitHub" → công khai kho khi thầy nộp (cần anh đồng ý).
+## Mã nguồn
+- Kho GitHub của bài 13 đã công khai ngày 13/12/2026 (anh đồng ý): https://github.com/2612108/lung-nodule-yolo-shared-misses. Không đưa link này vào bản ẩn danh; phản biện dùng ESM_2.zip.

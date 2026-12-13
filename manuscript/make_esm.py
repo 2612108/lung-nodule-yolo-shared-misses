@@ -63,8 +63,17 @@ for k in PH["lidc_test"]["core_rule_sensitivity"]:
     a_, b_ = PH["lidc_test"]["core_rule_sensitivity"][k], PH["nlst501"]["core_rule_sensitivity"][k]
     L.append(f"| {k.replace('>=', '≥')} | {f2(a_['OR'])} ({f2(a_['ci'][0])}–{f2(a_['ci'][1])}) | {f2(b_['OR'])} ({f2(b_['ci'][0])}–{f2(b_['ci'][1])}) |")
 L += [""]
-L += ["On LIDC-IDRI, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical (27 nodules), so their ORs coincide. "
+L += ["Among nodules of known type, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical on both data sets (27 nodules on LIDC-IDRI, 41 on NLST), so their ORs coincide. "
       f"Seed-merged OR on NLST: {f2(SD['or_nlst_merged'])} (95% CI {f2(SD['or_nlst_merged_ci'][0])}–{f2(SD['or_nlst_merged_ci'][1])}).", ""]
+CD = PH["core_description"]
+L += ["**Table S5** Post hoc: description of core misses (missed by ≥6 of 8 versions) and other reference nodules.", "",
+      "| Data set | Group | Nodules | Diameter, median (IQR), mm | Smaller than 6 mm | Core misses |", "|---|---|---|---|---|---|"]
+for s_, nm in (("lidc_test", "LIDC-IDRI test"), ("nlst501", "NLST")):
+    for g, gn in (("core", "Core misses"), ("other", "Other nodules"), ("known_type", "Known type"), ("unknown_type", "Unknown type")):
+        r = CD[s_][g]
+        if not r["n"]: continue
+        L.append(f"| {nm} | {gn} | {r['n']:,} | {r['diam_q'][1]} ({r['diam_q'][0]}–{r['diam_q'][2]}) | {100 * r['lt6']:.1f}% | {r['core_n']:,} ({100 * r['core_rate']:.1f}%) |")
+L += ["", "On NLST, core misses were mostly small lesions without a linked type record. The NLST overlap may therefore partly reflect the reference standard (lesions marked by at least two readers) rather than the detectors.", ""]
 L += ["## Protocol amendments", "",
       "**Amendment 1 (committed 10 December 2026, 04:57; the heading in the protocol file reads 11 December, a typing error). Written after two epochs of the first run, before any detection output.** "
       "Training took about 3.6 min per epoch, so 24 runs would need up to six days. Seed 0 was therefore trained first for all eight versions, "

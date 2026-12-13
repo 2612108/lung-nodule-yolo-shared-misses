@@ -88,7 +88,21 @@ Eight-version ensemble (seed 0): CPM 0.823. Seed-merged detections in the primar
 | ≥7 of 8 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
 | without YOLOv6n, ≥6 of 7 | 3.27 (1.16–9.19) | 1.07 (0.29–3.89) |
 
-On LIDC-IDRI, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical (27 nodules), so their ORs coincide. Seed-merged OR on NLST: 1.34 (95% CI 0.41–4.33).
+Among nodules of known type, the core sets for ≥7 of 8 and for ≥6 of 7 without YOLOv6n were identical on both data sets (27 nodules on LIDC-IDRI, 41 on NLST), so their ORs coincide. Seed-merged OR on NLST: 1.34 (95% CI 0.41–4.33).
+
+**Table S5** Post hoc: description of core misses (missed by ≥6 of 8 versions) and other reference nodules.
+
+| Data set | Group | Nodules | Diameter, median (IQR), mm | Smaller than 6 mm | Core misses |
+|---|---|---|---|---|---|
+| LIDC-IDRI test | Core misses | 31 | 7.6 (6.1–10.8) | 22.6% | 31 (100.0%) |
+| LIDC-IDRI test | Other nodules | 206 | 9.2 (7.2–15.3) | 8.7% | 0 (0.0%) |
+| LIDC-IDRI test | Known type | 237 | 9.1 (7.1–15.0) | 10.5% | 31 (13.1%) |
+| NLST | Core misses | 796 | 5.0 (4.5–5.9) | 76.1% | 796 (100.0%) |
+| NLST | Other nodules | 816 | 6.9 (5.7–9.7) | 30.5% | 0 (0.0%) |
+| NLST | Known type | 255 | 8.0 (6.2–13.7) | 22.0% | 46 (18.0%) |
+| NLST | Unknown type | 1,357 | 5.6 (4.7–7.0) | 58.9% | 750 (55.3%) |
+
+On NLST, core misses were mostly small lesions without a linked type record. The NLST overlap may therefore partly reflect the reference standard (lesions marked by at least two readers) rather than the detectors.
 
 ## Protocol amendments
 

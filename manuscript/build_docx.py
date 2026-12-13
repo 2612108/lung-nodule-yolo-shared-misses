@@ -146,7 +146,7 @@ def manuscript(blinded):
         if in_body: place(d, l)
     missing = [k for k in list(tab) + [f"F{f}" for f in fig] if k not in done]
     assert not missing, f"never cited in the body: {missing}"
-    page_break(d); heading(d, "References", 1)
+    heading(d, "References", 1)
     for r in [x for x in refs.strip().split("\n") if x.strip()]:
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
     # tables and algorithm on separate pages at the end, then figure captions with figures (also supplied as separate files)
@@ -155,11 +155,12 @@ def manuscript(blinded):
         for kind, x in blocks(("## Acknowledgments" + open(f"{H}/title_page_filled.md").read().split("## Acknowledgments")[1]).split("\n")):
             if x.startswith("## "): heading(d, x[3:], 1)
             else: para(d, x)
-    for t in sorted(tab, key=lambda k: (k[0] != "T", int(k[1:]))):
-        page_break(d); cap, (rows, notes) = tab[t]; para(d, cap, keep=True); table(d, rows, notes, 8)
-    for k in sorted(fig, key=int):
-        page_break(d); f = f"{H}/{FIGS[k]}"
-        if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True; d.paragraphs[-1].paragraph_format.line_spacing = 1.0
+    for ti, t in enumerate(sorted(tab, key=lambda k: (k[0] != "T", int(k[1:])))):  # tables flow one after another: no near-empty pages
+        if ti: d.add_paragraph().paragraph_format.line_spacing = 1.0
+        cap, (rows, notes) = tab[t]; pc = para(d, cap, keep=True); pc.paragraph_format.page_break_before = ti == 0; table(d, rows, notes, 8)
+    for fi, k in enumerate(sorted(fig, key=int)):
+        f = f"{H}/{FIGS[k]}"
+        if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True; d.paragraphs[-1].paragraph_format.line_spacing = 1.0; d.paragraphs[-1].paragraph_format.page_break_before = fi == 0
         else: para(d, f"[[FIGURE {k} NOT YET MADE - see figures_plan.md]]", bold=True)
         para(d, fig[k])
     if os.path.exists(f"{H}/biographies_src.md"):

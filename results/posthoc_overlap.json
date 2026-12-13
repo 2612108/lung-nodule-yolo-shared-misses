@@ -453,5 +453,99 @@
    "core_with_candidate_below_threshold": 689,
    "core_no_candidate_any_version": 107
   }
+ },
+ "core_description": {
+  "lidc_test": {
+   "core": {
+    "n": 31,
+    "diam_q": [
+     6.1,
+     7.6,
+     10.8
+    ],
+    "core_n": 31,
+    "core_rate": 1.0,
+    "lt6": 0.226
+   },
+   "other": {
+    "n": 206,
+    "diam_q": [
+     7.2,
+     9.2,
+     15.3
+    ],
+    "core_n": 0,
+    "core_rate": 0.0,
+    "lt6": 0.087
+   },
+   "known_type": {
+    "n": 237,
+    "diam_q": [
+     7.1,
+     9.1,
+     15.0
+    ],
+    "core_n": 31,
+    "core_rate": 0.131,
+    "lt6": 0.105
+   },
+   "unknown_type": {
+    "n": 0,
+    "diam_q": [
+     NaN,
+     NaN,
+     NaN
+    ],
+    "core_n": 0,
+    "core_rate": null,
+    "lt6": null
+   }
+  },
+  "nlst501": {
+   "core": {
+    "n": 796,
+    "diam_q": [
+     4.5,
+     5.0,
+     5.9
+    ],
+    "core_n": 796,
+    "core_rate": 1.0,
+    "lt6": 0.761
+   },
+   "other": {
+    "n": 816,
+    "diam_q": [
+     5.7,
+     6.9,
+     9.7
+    ],
+    "core_n": 0,
+    "core_rate": 0.0,
+    "lt6": 0.305
+   },
+   "known_type": {
+    "n": 255,
+    "diam_q": [
+     6.2,
+     8.0,
+     13.7
+    ],
+    "core_n": 46,
+    "core_rate": 0.18,
+    "lt6": 0.22
+   },
+   "unknown_type": {
+    "n": 1357,
+    "diam_q": [
+     4.7,
+     5.6,
+     7.0
+    ],
+    "core_n": 750,
+    "core_rate": 0.553,
+    "lt6": 0.589
+   }
+  }
  }
 }
