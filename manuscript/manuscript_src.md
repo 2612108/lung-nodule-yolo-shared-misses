@@ -72,11 +72,11 @@ The classifier was a compact residual 3D CNN from a separate study (under review
 
 ### Statistical analysis
 
-CIs for sensitivity differences came from 10,000 participant-level bootstrap resamples, and CIs for CPM and the ensemble difference from 2,000. Holm's method corrected the eight sensitivity contrasts [@holm]. The logistic model of Eq. (5) used participant-clustered standard errors [@liang]. The offset analysis used 2,000 participant-level resamples. The primary analysis used seed 0. Seeds 1 and 2 were used only for a sensitivity analysis. Analyses used Python 3.12 with PyTorch 2.15, statsmodels 0.15 and SciPy 1.17.
+CIs for sensitivity differences came from 10,000 participant-level bootstrap resamples, and CIs for CPM and the ensemble difference from 2,000. Holm's method corrected the eight sensitivity contrasts [@holm]. The logistic model of Eq. (5) used participant-clustered standard errors [@liang]. The offset analysis used 2,000 participant-level resamples. The primary analysis used seed 0. Seeds 1 and 2 were used only for a sensitivity analysis. Python 3.12 was used with PyTorch 2.15 (detectors), PyTorch 2.11 (classifier), statsmodels 0.15 and SciPy 1.17.
 
 ### Protocol deviations
 
-While checking the first evaluation, we saw an implausible sensitivity plateau. Several large nodules had no candidate, although slice-level inference detected them. A coding error discarded a 3D track when the next box appeared more than one slice later. We fixed the error, added a unit test and saved all raw 2D boxes. The candidate files made with the faulty code were set aside, and inference was rerun for all versions. No endpoint, threshold rule, hit rule or model was changed (Amendment 2). The faulty YOLOv8n test output was the only test result seen before the final analysis. Inference time, a descriptive endpoint, is not reported because it was not measured under controlled conditions.
+While checking the first evaluation, we saw an implausible sensitivity plateau. Several large nodules had no candidate, although slice-level inference detected them. A coding error discarded a 3D track when the next box appeared more than one slice later. We fixed the error, added a unit test and saved all raw 2D boxes. The candidate files made with the faulty code were set aside, and inference was rerun for all versions. No endpoint, threshold rule, hit rule or model was changed (Amendment 2). The faulty YOLOv8n test output was the only test result seen before the final analysis. Inference time is not reported because it was not measured under controlled conditions.
 
 ### Use of large language models
 
