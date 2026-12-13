@@ -26,7 +26,7 @@ This study is an audit, not a new architecture. We trained eight YOLO versions w
 
 ### Protocol and data
 
-The protocol was written and committed to a version-controlled repository before any detector was trained. Two amendments followed, both committed on 10 December 2026. Amendment 1, committed after two training epochs and before any detection output, made seed 0 the primary run for every version. It also fixed the details of the offset analysis, which the protocol listed as a secondary endpoint, before that analysis was run. Amendment 2 disclosed and fixed a coding error in 3D linking (see Protocol deviations).
+The protocol was written and committed to a version-controlled repository before any detector was trained. Two amendments followed, both committed on 10 December 2026. Amendment 1, committed after two training epochs and before any detection output, made seed 0 the primary run for every version. It also fixed the details of the offset analysis, which the protocol listed as a secondary endpoint, before that analysis was run. Amendment 2 disclosed and fixed a coding error in 3D linking (see Protocol deviations). The protocol and the dated commit history are in Online Resource 2.
 
 The development set was LIDC-IDRI [24, 25]. We kept the 897 scans with slice thickness of 2.5 mm or less and read the annotations with pylidc [26]. Reference nodules followed LUNA16: marked by at least three of four readers, with a mean diameter of at least 3 mm [7]. This gave 1,192 nodules in 608 scans. Nodule type came from the median reader texture rating: 1–2 nonsolid, 3–4 part-solid and 5 solid. Part-solid and nonsolid nodules formed the subsolid group. Other findings (fewer than three readers, or smaller than 3 mm) were irrelevant findings. A detection on them counted neither as a hit nor as a false positive. Participants were split at random (seed 13) into training (70%), validation (10%) and test (20%) sets (Table 1).
 
@@ -94,7 +94,7 @@ The mean pairwise Jaccard index of miss sets was 0.61 (range 0.49–0.71) on LID
 
 ### Secondary endpoints
 
-At the operating point, sensitivity ranged from 0.77 to 0.85 on LIDC-IDRI with 0.92–1.17 false positives per scan. On NLST it ranged from 0.39 to 0.48 with 0.82–0.93 false positives per scan. The subsolid-minus-solid difference had a Holm-adjusted P below 0.05 in 0 of eight versions on LIDC-IDRI and 0 on NLST (Table 3). Within the 6–<10 mm bin, mean sensitivity over versions was 0.66 for subsolid and 0.84 for solid nodules (Fig. 5).
+At the operating point, sensitivity ranged from 0.77 to 0.85 on LIDC-IDRI with 0.92–1.17 false positives per scan. On NLST it ranged from 0.39 to 0.48 with 0.82–0.93 false positives per scan. The subsolid-minus-solid difference had a Holm-adjusted P below 0.05 in 0 of the eight versions on LIDC-IDRI and in 0 on NLST (Table 3). Within the 6–<10 mm bin, mean sensitivity over versions was 0.66 for subsolid and 0.84 for solid nodules (Fig. 5).
 
 CPM ranged from 0.693 to 0.788 on LIDC-IDRI. The Spearman correlation of per-nodule scores between versions ranged from 0.84 to 0.93. The ensemble CPM was 0.823, a difference of 0.049 (95% CI 0.018 to 0.071) from the version with the best validation CPM, YOLO11n. On NLST, the ensemble CPM was 0.538, a difference of 0.063 (95% CI 0.043 to 0.083). Models had 2.0–4.2 million parameters and 3.7–7.5 GFLOPs.
 
@@ -110,11 +110,11 @@ The offset analysis used 6,163 LUNA25 nodule annotations (555 malignant); 954 ha
 
 We asked whether eight YOLO versions trained with one recipe fail on the same nodules. Their miss sets overlapped far more than chance: the mean Jaccard index was 0.61 on LIDC-IDRI against 0.10 expected under independence, and kappa was 0.70. The prespecified hypothesis that subsolid nodules are over-represented among shared misses was not supported.
 
-If versions miss the same nodules, a newer version or an ensemble cannot recover them [7, 38]. 20 LIDC-IDRI nodules were missed by all eight versions. These nodules need another input, such as a dedicated subsolid detector [10] or a second reader. Yet the misses were not identical. Changing the version diversified errors only a little more than changing the random seed, and three seeds of one version matched the eight-version ensemble. The ensemble raised CPM by 0.049 (LIDC-IDRI) and 0.063 (NLST) and missed fewer cancers (26.6% versus 28.2%). Combining versions is a partial fix only. Shared errors may come from the shared library, input, linking and labels; we did not test a detector of another family. Every LIDC-IDRI core miss produced a candidate, so these misses came from low scores rather than from the linking step.
+If versions miss the same nodules, a newer version or an ensemble cannot recover them [7, 38]. On LIDC-IDRI, 20 nodules were missed by all eight versions. These nodules need another input, such as a dedicated subsolid detector [10] or a second reader. Changing the version diversified errors only a little more than changing the random seed, and three seeds of one version matched the eight-version ensemble. The ensemble raised CPM by 0.049 (LIDC-IDRI) and 0.063 (NLST) and missed fewer cancers (26.6% versus 28.2%). Combining versions is a partial fix only. Shared errors may come from the shared library, input, linking and labels; we did not test a detector of another family. Every LIDC-IDRI core miss produced a candidate, so these misses came from low scores rather than from the linking step.
 
-On LIDC-IDRI, every version detected subsolid nodules less often, and a post hoc pooled model supported this; per-version tests lacked power. On NLST, few nodules had a known type, so the external result is hard to interpret.
+On LIDC-IDRI, every version detected subsolid nodules less often, and a post hoc pooled model supported this; per-version tests lacked power.
 
-In the offset analysis, up to 4 mm, the mean AUC loss was at most 0.003. At 8 mm, the mean change was −0.021, near the −0.02 margin of the end-to-end endpoint, and the worst direction lost more. Missed nodules therefore cost more than center errors.
+In the offset analysis, the mean AUC loss was at most 0.003 for shifts up to 4 mm. At 8 mm, the mean change was −0.021, near the −0.02 margin of the end-to-end endpoint, and the worst direction lost more. Missed nodules therefore cost more than center errors.
 
 This study has limitations. First, the LIDC-IDRI test set had only 36 subsolid nodules, so type contrasts have wide CIs. Second, nodule type was unknown for 84.2% of NLST nodules, and LIDC-IDRI type came from reader ratings without pathology. Third, the primary analysis used one seed per version; with seed-merged detections, the LIDC-IDRI CI included 1. Fourth, we tested only nano models with 2.5D input and one untuned recipe, and no detector outside the YOLO family. Fifth, sensitivity on NLST was low for all versions; we did not study why, and type was missing for most NLST nodules. Sixth, a linking error was found after the first evaluation of one version. It was fixed before any primary analysis, and saving raw 2D boxes now makes linking checkable. Seventh, offsets followed fixed directions, whereas real detector errors may be larger along *z*. Finally, the end-to-end and external detection sets came from the same trial.
 
@@ -134,7 +134,7 @@ The prespecified hypothesis that subsolid nodules are over-represented among sha
 
 **Data availability.** LIDC-IDRI: https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX (CC BY 3.0). NLST images: https://doi.org/10.7937/TCIA.HMQ8-J677. LIDC-annot-NLST501: https://doi.org/10.7937/Y2DX-E334. LUNA25: https://doi.org/10.5281/zenodo.14223624 and https://doi.org/10.5281/zenodo.14673658.
 
-**Code availability.** The code, protocol and amendments are in a GitHub repository that will be made public on submission.
+**Code availability.** The code, protocol, amendments and dated commit history are in Online Resource 2 and will be made public on GitHub.
 
 **Author contributions.** Both authors designed the study. QTL prepared the data, trained the models, ran the analyses and wrote the first draft. TNN supervised the study and revised the manuscript. Both authors approved the final manuscript.
 
