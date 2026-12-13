@@ -17,7 +17,7 @@
 **Kết quả chính:**
 - Các phiên bản bỏ sót trùng nhau rất nhiều. Trên LIDC, Jaccard là 0,61, trong khi mức trùng ngẫu nhiên chỉ là 0,10. Có 20 nốt bị cả 8 phiên bản bỏ sót.
 - Giả thuyết chính (nốt bán đặc chiếm nhiều trong nhóm bị bỏ sót chung) **không được xác nhận**. Trên LIDC, OR là 3,45. Trên NLST, ước lượng không đủ chính xác (khoảng tin cậy 0,48–4,41).
-- Đổi phiên bản YOLO chỉ làm lỗi đa dạng hơn một chút so với huấn luyện lại cùng phiên bản bằng seed khác. Ghép 3 seed của một phiên bản cho CPM ngang với ghép cả 8 phiên bản (0,823).
+- Đổi phiên bản YOLO chỉ làm lỗi đa dạng hơn một chút so với huấn luyện lại cùng phiên bản bằng seed khác. Trên LIDC, ghép 3 seed của một phiên bản cho CPM 0,77–0,82, gần bằng ghép cả 8 phiên bản (0,823).
 - Ghép 8 phiên bản tăng CPM 0,05–0,06 và giảm tỷ lệ bỏ sót ung thư từ 28,2% xuống 26,6%. Đây chỉ là giải pháp một phần.
 - Nốt bị bỏ sót chung thường nhỏ hơn các nốt khác (trung vị 7,6 so với 9,2 mm trên LIDC).
 - Mô hình phân loại ác tính gần như không mất AUC khi tâm nốt lệch đến 4 mm.
