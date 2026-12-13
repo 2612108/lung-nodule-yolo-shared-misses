@@ -19,11 +19,13 @@
 - Giả thuyết chính (nốt bán đặc chiếm nhiều trong nhóm bị bỏ sót chung) **không được xác nhận**. Trên LIDC, OR là 3,45. Trên NLST, ước lượng không đủ chính xác (khoảng tin cậy 0,48–4,41).
 - Đổi phiên bản YOLO chỉ làm lỗi đa dạng hơn một chút so với huấn luyện lại cùng phiên bản bằng seed khác. Ghép 3 seed của một phiên bản cho CPM ngang với ghép cả 8 phiên bản (0,823).
 - Ghép 8 phiên bản tăng CPM 0,05–0,06 và giảm tỷ lệ bỏ sót ung thư từ 28,2% xuống 26,6%. Đây chỉ là giải pháp một phần.
+- Nốt bị bỏ sót chung thường nhỏ hơn các nốt khác (trung vị 7,6 so với 9,2 mm trên LIDC).
 - Mô hình phân loại ác tính gần như không mất AUC khi tâm nốt lệch đến 4 mm.
 
 **Ý nghĩa:** Thay bằng YOLO mới hơn không cứu được các nốt bị bỏ sót chung. Hệ thống phát hiện + phân loại nên báo cáo độ nhạy theo loại nốt.
 
 **Tình trạng:**
 - Bài có 4.998 từ và 6 tài liệu của chính IJCARS; mọi DOI đã được kiểm tra.
-- Đã qua 2 vòng phản biện thử độc lập. Vòng 2 là Major revision, và các điểm đó đã được sửa.
+- Đã qua 3 vòng phản biện thử độc lập; vòng 3 kiểm lại toàn bộ số liệu và không thấy sai lệch. Các điểm sửa được bằng phân tích và lời văn đã được sửa.
+- Mã nguồn và đề cương đã công khai trên GitHub.
 - Hạn chế chính được nêu rõ trong bài: chưa so với bộ phát hiện ngoài họ YOLO, và độ nhạy trên NLST thấp.
