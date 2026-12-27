@@ -1,11 +1,11 @@
-# Do lightweight detectors miss the same lung nodules?
+# Do newer lightweight YOLO detectors recover missed lung nodules?
 
 Code, protocol and aggregate results for a prespecified audit of eight YOLO versions (YOLOv5n to YOLO26n) for lung nodule detection on chest CT (LIDC-IDRI, with external testing on NLST).
 
 - `protocol/Protocol_v1.md`: study protocol, committed before any detector was trained, with two dated amendments.
 - `src/`: data preparation, training, whole-volume inference, 3D linking, evaluation and statistics.
 - `results/`: aggregate result files (JSON) and the per-nodule miss table for the LIDC-IDRI test set.
-- `manuscript/`: scripts that fill the manuscript numbers from `results/` and build the figures.
+- `posthoc_20261227/`: plan and code of the analyses added after the first results (updates compared with retraining, stricter reader rule, expected overlap), and the figure code.
 
 No images, model weights or participant-level clinical data are stored here. All data sets are public:
 LIDC-IDRI (https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX), NLST (https://doi.org/10.7937/TCIA.HMQ8-J677),
