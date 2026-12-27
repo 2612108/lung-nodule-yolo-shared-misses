@@ -20,7 +20,7 @@ def fig2():
     f,A=plt.subplots(2,2,figsize=(3.2,3.25)); I=[(r.scan,r.row,r.col,r.z_mm,r.diameter/2,None) for r in P]+[(q.scan,q.row,q.col,q.z_mm,None,q.r_px)]; print([ (round(r.diameter,1),r.type,r.n_versions_missed) for r in P],b)
     for ax,l,(s,r,co,zm,rad,rp) in zip(A.flat,'abcd',I):
         z=np.load(D+f'vol/{s}.npz'); v=z['vol']; sp=float(z['spacing']); k=int(round(zm-float(z['z0']))); h=int(round(25/sp)); r0=int(np.clip(round(r),h,v.shape[0]-h)); c0=int(np.clip(round(co),h,v.shape[1]-h)); ax.imshow(v[r0-h:r0+h,c0-h:c0+h,int(np.clip(k,0,v.shape[2]-1))],cmap='gray',vmin=0,vmax=255,interpolation='bicubic'); ax.axis('off')
-        y,x=r-(r0-h),co-(c0-h); ax.add_patch(Circle((x,y),rad/sp*1.25,fill=False,ec='#FFD400',lw=1.1,ls='--') if rad else Rectangle((x-rp,y-rp),2*rp,2*rp,fill=False,ec='#FF5A36',lw=1.2)); L=10/sp; ax.plot([2*h-5-L,2*h-5],[2*h-6]*2,color='white',lw=1.8); ax.text(2*h-5-L/2,2*h-9,'10 mm',color='white',ha='center',va='bottom',fontsize=7.5); ax.text(3,4,f'({l})',color='white',va='top',fontsize=9,bbox=dict(fc='black',ec='none',pad=1))
+        y,x=r-(r0-h),co-(c0-h); ax.add_patch(Circle((x,y),rad/sp*1.25,fill=False,ec='#FFD400',lw=1.1,ls='--') if rad else Rectangle((x-rp,y-rp),2*rp,2*rp,fill=False,ec='#FF5A36',lw=1.2)); L=10/sp; ax.plot([2*h-5-L,2*h-5],[2*h-6]*2,color='white',lw=1.8); ax.text(2*h-5-L/2,2*h-9,'10 mm',color='white',ha='center',va='bottom',fontsize=7.5,bbox=dict(fc='black',ec='none',pad=.8)); ax.text(3,4,f'({l})',color='white',va='top',fontsize=9,bbox=dict(fc='black',ec='none',pad=1))
     f.subplots_adjust(wspace=.03,hspace=.03); save(f,'Figure_2')
 def fig3():
     f,A=plt.subplots(2,1,figsize=(3.2,4.7),sharex=True)
@@ -39,23 +39,23 @@ def fig4():
         for j in range(8):
             if i!=j: ax.text(j,i,f'{M[i,j]:.2f}',ha='center',va='center',fontsize=7.2,color='white' if M[i,j]>.68 else 'black')
     ax.set_xticks(range(8)); ax.set_yticks(range(8)); ax.set_xticklabels([N[v] for v in V],rotation=55,ha='right',rotation_mode='anchor',fontsize=7.6); ax.set_yticklabels([N[v] for v in V],fontsize=7.6); ax.tick_params(length=0); [s.set_visible(False) for s in ax.spines.values()]; c=f.colorbar(im,ax=ax,fraction=.046,pad=.03); c.set_label('Jaccard Index (dimensionless)',fontsize=8); c.outline.set_visible(False); c.ax.tick_params(labelsize=7.5); save(f,'Figure_4')
-P2=json.load(open('/data/paper13_ije/src/posthoc2.json'))
+P2=json.load(open('/data/paper13_ije/src/posthoc2.json')); P3=json.load(open('/data/paper13_ije/src/posthoc3.json')); ST=['Newer\nversion','Same version,\ntrained again','Three runs\nmerged','Eight versions\nmerged']
+def strat(k): a,e=P2[k+'|all'],P3[k+'|ensemble']; return [a['version']['n_recovered'],a['reseed']['n_recovered'],e['merge_rec'],e['ens_rec']],[a['version']['n_lost'],a['reseed']['n_lost'],e['merge_lost'],e['ens_lost']]
+def bars(ax,k,fs,cap=True):
+    w=.38; top=0
+    for s_,v,lab,h,co in zip((-.5,.5),strat(k),('Recovered','Lost'),('','////'),('#56B4E9','#E69F00')):
+        e=np.array(v); x=np.arange(4)+s_*w; ax.bar(x,e[:,0],w,color=co,hatch=h,ec='black',lw=.6,label=lab); top=max(top,e[:,2].max()); ax.errorbar(x,e[:,0],yerr=[e[:,0]-e[:,1],e[:,2]-e[:,0]],fmt='none',ecolor='black',lw=.8,capsize=2)
+        for a_,b_,t in zip(x,e[:,0],e[:,2]): ax.text(a_,t*1.0+top*.02,f'{b_:.1f}' if k=='lidc' else f'{b_:.0f}',ha='center',fontsize=fs)
+    ax.set_ylim(0,top*1.28); ax.spines[['top','right']].set_visible(False)
 def fig5():
-    K=[('lidc','LIDC-IDRI'),('nlst2','NLST,\n$\\geq$2 readers'),('nlst3','NLST,\n$\\geq$3 readers')]; f,A=plt.subplots(2,1,figsize=(3.2,3.9),sharex=True); w=.36
-    for ax,k,l,yl,yt in zip(A,('recovered','lost'),'ab',('Recovered (% of Missed)','Lost (% of Found)'),(38,19)):
-        for s,g,lab,h,co in ((-.5,'version','Newer version','','#56B4E9'),(.5,'reseed','Same version, trained again','////','white')):
-            e=100*np.array([P2[x+'|all'][g][k] for x,_ in K]); x=np.arange(3)+s*w; ax.bar(x,e[:,0],w,color=co,hatch=h,ec='black',lw=.6,label=lab); ax.errorbar(x,e[:,0],yerr=[e[:,0]-e[:,1],e[:,2]-e[:,0]],fmt='none',ecolor='black',lw=.8,capsize=2.5)
-            for a_,b_,t in zip(x,e[:,0],e[:,2]): ax.text(a_,t+.02*yt,f'{b_:.1f}',ha='center',fontsize=7.8)
-        ax.set_ylim(0,yt); ax.set_ylabel(yl); ax.spines[['top','right']].set_visible(False); ax.text(.01,1.0,f'({l})',transform=ax.transAxes,va='top',fontsize=9.5)
-    A[0].legend(frameon=False,fontsize=7.8,loc='upper right',bbox_to_anchor=(1.02,1.06)); A[1].set_xticks(range(3)); A[1].set_xticklabels([l for _,l in K]); A[1].set_xlabel('Test Set and Reference Rule'); f.subplots_adjust(hspace=.12); save(f,'Figure_5')
+    f,A=plt.subplots(2,1,figsize=(3.2,4.0),sharex=True)
+    for ax,k,l in zip(A,('lidc','nlst2'),'ab'): bars(ax,k,7.6); ax.set_ylabel('Nodules (count)'); ax.text(.01,1.02,f'({l})',transform=ax.transAxes,va='top',fontsize=9.5)
+    A[0].legend(frameon=False,fontsize=7.8,loc='upper center',ncol=2,bbox_to_anchor=(.5,1.1)); A[1].set_xticks(range(4)); A[1].set_xticklabels(ST,fontsize=6.9); A[1].set_xlabel('Change Made to the Detector'); f.subplots_adjust(hspace=.1); save(f,'Figure_5')
 def ga():
     f=plt.figure(figsize=(6.6,2.5)); a=f.add_axes([0,0,.29,1]); a.axis('off'); a.set_xlim(0,100); a.set_ylim(0,100)
     for y,t in ((70,'Eight YOLO versions\n(YOLOv5n to YOLO26n)'),(39,'One training recipe,\nchest CT, 629 scans'),(8,'Tests: LIDC-IDRI (179)\nand NLST (492 scans)')): a.add_patch(Rectangle((4,y),90,22,fc='white',ec='black',lw=.8)); a.text(49,y+11,t,ha='center',va='center',fontsize=9)
     for y in (70,39): a.annotate('',xy=(49,y-9),xytext=(49,y),arrowprops=dict(arrowstyle='-|>',lw=.8,color='black',shrinkA=0,shrinkB=0))
     b=f.add_axes([.385,.2,.2,.6]); y=[PH['lidc|1']['jac'],PH['nlst2|1']['jac']]; z=[PH['lidc|1']['jac_indep'],PH['nlst2|1']['jac_indep']]; x=np.arange(2); b.bar(x-.19,y,.36,color='#56B4E9',ec='black',lw=.6,label='Observed'); b.bar(x+.19,z,.36,color='white',hatch='////',ec='black',lw=.6,label='If independent'); [b.text(i-.19,v+.02,f'{v:.2f}',ha='center',fontsize=8) for i,v in enumerate(y)]; [b.text(i+.19,v+.02,f'{v:.2f}',ha='center',fontsize=8) for i,v in enumerate(z)]
     b.set_xticks(x); b.set_xticklabels(['LIDC-IDRI','NLST']); b.set_ylim(0,1.12); b.set_ylabel('Jaccard Index of Misses'); b.spines[['top','right']].set_visible(False); b.legend(frameon=False,fontsize=7.6,loc='upper left',bbox_to_anchor=(-.05,1.3),ncol=1); f.text(.47,.02,'Versions miss the same nodules',ha='center',fontsize=9,weight='bold')
-    c=f.add_axes([.72,.2,.26,.6]); K=['lidc','nlst2']; 
-    for s,g,h,co,l in ((-.19,'version','','#56B4E9','Newer version'),(.19,'reseed','////','white','Same version, trained again')):
-        v=[100*P2[q+'|all'][g]['recovered'][0] for q in K]; c.bar(x+s,v,.36,color=co,hatch=h,ec='black',lw=.6,label=l); [c.text(i+s,t+.5,f'{t:.0f}%',ha='center',fontsize=8) for i,t in enumerate(v)]
-    c.set_xticks(x); c.set_xticklabels(['LIDC-IDRI','NLST']); c.set_ylim(0,31); c.set_ylabel('Missed Nodules Recovered (%)'); c.spines[['top','right']].set_visible(False); c.legend(frameon=False,fontsize=7.6,loc='upper left',bbox_to_anchor=(.0,1.3)); f.text(.83,.02,'Updating is little better than retraining',ha='center',fontsize=9,weight='bold'); save(f,'Graphical_Abstract')
+    c=f.add_axes([.665,.27,.33,.53]); bars(c,'lidc',6.6); c.set_xticks(range(4)); c.set_xticklabels(ST,fontsize=6.6); c.set_ylabel('Nodules, LIDC-IDRI (count)'); c.legend(frameon=False,fontsize=7.6,loc='upper center',ncol=2,bbox_to_anchor=(.5,1.27)); f.text(.83,.02,'Merging beats updating',ha='center',fontsize=9,weight='bold'); save(f,'Graphical_Abstract')
 for k in (sys.argv[1:] or ['fig1','fig2','fig3','fig4','fig5','ga']): globals()[k]()
